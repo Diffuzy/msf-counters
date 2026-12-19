@@ -1,85 +1,172 @@
 {
-  "version": 1,
+  "version": 2,
   "towers": [
     {
       "id": "stark-tower-omega",
       "name": "STARK Tower",
       "difficulty": "Omega",
-      "floors": [
+      "routes": [
         {
-          "id": "floor-1",
-          "number": 1,
-          "power": 15623514,
-          "baseHeroes": [
-            "iron-monger",
-            "crossbones",
-            "whiplash",
-            "yellowjacket",
-            "ulysses-klaue"
-          ],
-          "packName": "Iron Raiders",
-          "note": "",
-          "variants": []
+          "id": "stark-omega-route-1",
+          "name": "Варіант 1",
+          "floors": [
+            {
+              "id": "floor-1",
+              "number": 1,
+              "power": 15623514,
+              "packName": "Iron Raiders",
+              "heroes": [
+                "iron-monger",
+                "crossbones",
+                "whiplash",
+                "yellowjacket",
+                "ulysses-klaue"
+              ],
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-2",
+              "number": 2,
+              "power": 14194990,
+              "packName": "Phoenix Force + Rogue + Hawkeye + Jean Grey",
+              "heroes": [
+                "magneto-phoenix-force",
+                "rogue",
+                "omega-red-phoenix-force",
+                "hawkeye",
+                "jean-grey"
+              ],
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-3",
+              "number": 3,
+              "power": 18469390,
+              "packName": "Amazing Avengers",
+              "heroes": [
+                "blade-mighty",
+                "rachel-cole-alves",
+                "spider-woman-julia",
+                "spider-man",
+                "hulk"
+              ],
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-4",
+              "number": 4,
+              "power": null,
+              "packName": "Silver Surfer (Breaker) + Storm (Mighty) + Oath + Sentry + Red Guardian",
+              "heroes": [
+                "silver-surfer-breaker",
+                "storm-mighty",
+                "oath",
+                "sentry",
+                "red-guardian"
+              ],
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-5",
+              "number": 5,
+              "power": null,
+              "packName": "A.I. Avengers",
+              "heroes": [
+                "ultron",
+                "vision",
+                "hawkeye-robot",
+                "human-torch-jim",
+                "jocasta"
+              ],
+              "notes": "",
+              "result": "untested"
+            }
+          ]
         },
         {
-          "id": "floor-2",
-          "number": 2,
-          "power": 14194990,
-          "baseHeroes": [
-            "magneto-phoenix-force",
-            "rogue",
-            "omega-red-phoenix-force",
-            "hawkeye",
-            "jean-grey"
-          ],
-          "packName": "Phoenix Force + Rogue + Hawkeye + Jean Grey",
-          "note": "",
-          "variants": []
-        },
-        {
-          "id": "floor-3",
-          "number": 3,
-          "power": 18469390,
-          "baseHeroes": [
-            "blade-mighty",
-            "rachel-cole-alves",
-            "spider-woman-julia",
-            "spider-man",
-            "hulk"
-          ],
-          "packName": "Amazing Avengers",
-          "note": "",
-          "variants": []
-        },
-        {
-          "id": "floor-4",
-          "number": 4,
-          "power": null,
-          "baseHeroes": [
-            "silver-surfer-breaker",
-            "storm-mighty",
-            "oath",
-            "sentry",
-            "red-guardian"
-          ],
-          "packName": "Silver Surfer (Breaker) + Storm (Mighty) + Oath + Sentry + Red Guardian",
-          "note": "",
-          "variants": []
-        },
-        {
-          "id": "floor-5",
-          "number": 5,
-          "power": null,
-          "baseHeroes": [
-            "ultron",
-            "vision",
-            "hawkeye-robot",
-            "human-torch-jim",
-            "jocasta"
-          ],
-          "packName": "A.I. Avengers",
-          "note": "",
-          "variants": []
+          "id": "stark-omega-route-2",
+          "name": "Варіант 2",
+          "floors": [
+            {
+              "id": "floor-1",
+              "number": 1,
+              "power": 15623514,
+              "packName": "Iron Raiders",
+              "heroes": [
+                "iron-monger",
+                "crossbones",
+                "whiplash",
+                "yellowjacket",
+                "ulysses-klaue"
+              ],
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-2",
+              "number": 2,
+              "packName": "Oath + Silver Surfer (Breaker) + Storm (Mighty) + Maestro + Red Guardian",
+              "heroes": [
+                "oath",
+                "silver-surfer-breaker",
+                "storm-mighty",
+                "maestro",
+                "red-guardian"
+              ],
+              "power": 15337322,
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-3",
+              "number": 3,
+              "packName": "Mole Man + M.O.D.O.K. + Doctor Doom + Kang + Bastion",
+              "heroes": [
+                "mole-man",
+                "modok",
+                "doctor-doom",
+                "kang",
+                "bastion"
+              ],
+              "power": 8439914,
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-4",
+              "number": 4,
+              "packName": "Sauron + X-23 + Sentry + Cyclops (Mighty) + Rogue",
+              "heroes": [
+                "sauron",
+                "x-23",
+                "sentry",
+                "cyclops-mighty",
+                "rogue"
+              ],
+              "power": 14227048,
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-5",
+              "number": 5,
+              "packName": "Amazing Avengers",
+              "heroes": [
+                "blade-mighty",
+                "rachel-cole-alves",
+                "spider-woman-julia",
+                "spider-man",
+                "hulk"
+              ],
+              "power": 18469390,
+              "notes": "",
+              "result": "untested"
+            }
+          ]
         }
       ]
     }
