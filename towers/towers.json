@@ -175,30 +175,30 @@
             {
               "id": "floor-1",
               "number": 1,
-              "packName": "Amazing Avengers",
+              "packName": "Iron Raiders",
               "heroes": [
-                "hulk",
-                "spider-man",
-                "blade-mighty",
-                "rachel-cole-alves",
-                "spider-woman-julia"
+                "iron-monger",
+                "whiplash",
+                "ulysses-klaue",
+                "yellowjacket",
+                "crossbones"
               ],
-              "power": 15567486,
+              "power": 10086656,
               "notes": "",
               "result": "untested"
             },
             {
               "id": "floor-2",
               "number": 2,
-              "packName": "Sabretooth (Breaker) + Nightcrawler + Sentry + Oath + Storm (Mighty)",
+              "packName": "Jean Grey + Magneto (Phoenix Force) + Invisible Woman (MCU) + Omega Red (Phoenix Force) + Kang",
               "heroes": [
-                "sabretooth-breaker",
-                "nightcrawler",
-                "sentry",
-                "oath",
-                "storm-mighty"
+                "jean-grey",
+                "magneto-phoenix-force",
+                "invisible-woman-mcu",
+                "omega-red-phoenix-force",
+                "kang"
               ],
-              "power": 10646881,
+              "power": 9062969,
               "notes": "",
               "result": "untested"
             },
@@ -220,30 +220,30 @@
             {
               "id": "floor-4",
               "number": 4,
-              "packName": "Jean Grey + Magneto (Phoenix Force) + Invisible Woman (MCU) + Omega Red (Phoenix Force) + Kang",
+              "packName": "Sabretooth (Breaker) + Nightcrawler + Sentry + Oath + Storm (Mighty)",
               "heroes": [
-                "jean-grey",
-                "magneto-phoenix-force",
-                "invisible-woman-mcu",
-                "omega-red-phoenix-force",
-                "kang"
+                "sabretooth-breaker",
+                "nightcrawler",
+                "sentry",
+                "oath",
+                "storm-mighty"
               ],
-              "power": 9062969,
+              "power": 10646881,
               "notes": "",
               "result": "untested"
             },
             {
               "id": "floor-5",
               "number": 5,
-              "packName": "Iron Raiders",
+              "packName": "Amazing Avengers",
               "heroes": [
-                "iron-monger",
-                "whiplash",
-                "ulysses-klaue",
-                "yellowjacket",
-                "crossbones"
+                "hulk",
+                "spider-man",
+                "blade-mighty",
+                "rachel-cole-alves",
+                "spider-woman-julia"
               ],
-              "power": 10086656,
+              "power": 15567486,
               "notes": "",
               "result": "untested"
             }
