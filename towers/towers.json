@@ -167,6 +167,87 @@
               "result": "untested"
             }
           ]
+        },
+        {
+          "id": "stark-omega-route-3",
+          "name": "Варіант 3",
+          "floors": [
+            {
+              "id": "floor-1",
+              "number": 1,
+              "packName": "Amazing Avengers",
+              "heroes": [
+                "hulk",
+                "spider-man",
+                "blade-mighty",
+                "rachel-cole-alves",
+                "spider-woman-julia"
+              ],
+              "power": 15567486,
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-2",
+              "number": 2,
+              "packName": "Sabretooth (Breaker) + Nightcrawler + Sentry + Oath + Storm (Mighty)",
+              "heroes": [
+                "sabretooth-breaker",
+                "nightcrawler",
+                "sentry",
+                "oath",
+                "storm-mighty"
+              ],
+              "power": 10646881,
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-3",
+              "number": 3,
+              "packName": "Mister Fantastic (MCU) + Rogue + Silver Surfer (Breaker) + Doctor Doom + Maestro",
+              "heroes": [
+                "mister-fantastic-mcu",
+                "rogue",
+                "silver-surfer-breaker",
+                "doctor-doom",
+                "maestro"
+              ],
+              "power": 11328749,
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-4",
+              "number": 4,
+              "packName": "Jean Grey + Magneto (Phoenix Force) + Invisible Woman (MCU) + Omega Red (Phoenix Force) + Kang",
+              "heroes": [
+                "jean-grey",
+                "magneto-phoenix-force",
+                "invisible-woman-mcu",
+                "omega-red-phoenix-force",
+                "kang"
+              ],
+              "power": 9062969,
+              "notes": "",
+              "result": "untested"
+            },
+            {
+              "id": "floor-5",
+              "number": 5,
+              "packName": "Iron Raiders",
+              "heroes": [
+                "iron-monger",
+                "whiplash",
+                "ulysses-klaue",
+                "yellowjacket",
+                "crossbones"
+              ],
+              "power": 10086656,
+              "notes": "",
+              "result": "untested"
+            }
+          ]
         }
       ]
     }
