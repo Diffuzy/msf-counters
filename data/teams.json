@@ -1,0 +1,500 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "preset-0",
+      "name": "Astral",
+      "heroes": [
+        "doctor-strange",
+        "shadow-king",
+        "moondragon",
+        "ancient-one",
+        "emma-frost-x-men"
+      ]
+    },
+    {
+      "id": "preset-1",
+      "name": "Out Of Time",
+      "heroes": [
+        "captain-carter",
+        "cosmic-ghost-rider",
+        "starbrand",
+        "captain-america",
+        "black-knight"
+      ]
+    },
+    {
+      "id": "preset-2",
+      "name": "Mercs For Money",
+      "heroes": [
+        "pandapool",
+        "old-man-logan",
+        "deadpool",
+        "deathpool",
+        "daken"
+      ]
+    },
+    {
+      "id": "preset-3",
+      "name": "Liberty",
+      "heroes": [
+        "peggy-carter",
+        "patriot",
+        "falcon-joaquin",
+        "war-machine",
+        "captain-america-sam"
+      ]
+    },
+    {
+      "id": "preset-4",
+      "name": "Brimstone",
+      "heroes": [
+        "living-mummy",
+        "strange-heartless",
+        "daimon-hellstrom",
+        "elsa-bloodstone",
+        "hellcat"
+      ]
+    },
+    {
+      "id": "preset-5",
+      "name": "Retcon",
+      "heroes": [
+        "jeff-the-land-shark",
+        "gwenpool",
+        "squirrel-girl",
+        "she-hulk",
+        "deadpool"
+      ]
+    },
+    {
+      "id": "preset-6",
+      "name": "Timeless Eternals",
+      "heroes": [
+        "thena",
+        "sersi",
+        "gilgamesh",
+        "ikaris",
+        "kingo"
+      ]
+    },
+    {
+      "id": "preset-7",
+      "name": "Iron Raider",
+      "heroes": [
+        "whiplash",
+        "iron-monger",
+        "ulysses-klaue",
+        "yellowjacket",
+        "crossbones"
+      ]
+    },
+    {
+      "id": "preset-8",
+      "name": "Immortal Weapon",
+      "heroes": [
+        "steel-serpent",
+        "lady-bullseye",
+        "sword-master",
+        "iron-fist-wwii",
+        "iron-fist"
+      ]
+    },
+    {
+      "id": "preset-9",
+      "name": "Shadow Conclave",
+      "heroes": [
+        "sylvie",
+        "high-evolutionary",
+        "thanos",
+        "executioner",
+        "malekith"
+      ]
+    },
+    {
+      "id": "preset-10",
+      "name": "Illuminati",
+      "heroes": [
+        "captain-britain",
+        "black-bolt",
+        "black-panther-shuri",
+        "mister-fantastic",
+        "hank-pym"
+      ]
+    },
+    {
+      "id": "preset-11",
+      "name": "A. I. Avenger",
+      "heroes": [
+        "hawkeye-robot",
+        "human-torch-jim",
+        "jocasta",
+        "vision",
+        "ultron"
+      ]
+    },
+    {
+      "id": "preset-12",
+      "name": "Absolute A-Force",
+      "heroes": [
+        "ms-marvel-classic",
+        "wasp",
+        "kahhori",
+        "medusa",
+        "ironheart"
+      ]
+    },
+    {
+      "id": "preset-13",
+      "name": "Accursed",
+      "heroes": [
+        "juggernaut",
+        "mordo",
+        "hellverine",
+        "satana",
+        "the-hood"
+      ]
+    },
+    {
+      "id": "preset-14",
+      "name": "Alpha Flight",
+      "heroes": [
+        "sasquatch",
+        "wolverine",
+        "guardian",
+        "sunfire",
+        "northstar"
+      ]
+    },
+    {
+      "id": "preset-15",
+      "name": "Amazing Avenger",
+      "heroes": [
+        "rachel-cole-alves",
+        "spider-woman-julia",
+        "blade-mighty",
+        "spider-man",
+        "hulk"
+      ]
+    },
+    {
+      "id": "preset-16",
+      "name": "Annihilator",
+      "heroes": [
+        "gladiator",
+        "ultimus",
+        "silver-surfer",
+        "thanos-endgame",
+        "gorr"
+      ]
+    },
+    {
+      "id": "preset-17",
+      "name": "Black Order",
+      "heroes": [
+        "cull-obsidian",
+        "thanos",
+        "ebony-maw",
+        "corvus-glaive",
+        "proxima-midnight"
+      ]
+    },
+    {
+      "id": "preset-18",
+      "name": "Champion",
+      "heroes": [
+        "nova-sam-alexander",
+        "spider-man-miles",
+        "moon-girl",
+        "brawn",
+        "ms-marvel"
+      ]
+    },
+    {
+      "id": "preset-19",
+      "name": "Daring Warrior",
+      "heroes": [
+        "eclipse",
+        "daredevil",
+        "night-thrasher",
+        "jessica-jones",
+        "speedball"
+      ]
+    },
+    {
+      "id": "preset-20",
+      "name": "Dread",
+      "heroes": [
+        "mister-negative",
+        "rhino",
+        "scorpion-breaker",
+        "electro",
+        "bullseye"
+      ]
+    },
+    {
+      "id": "preset-21",
+      "name": "Exalted X-Men",
+      "heroes": [
+        "angel",
+        "wolverine",
+        "storm-mighty",
+        "jubilee",
+        "morph"
+      ]
+    },
+    {
+      "id": "preset-22",
+      "name": "Gamma",
+      "heroes": [
+        "red-hulk",
+        "hulk",
+        "she-hulk",
+        "brawn",
+        "abomination"
+      ]
+    },
+    {
+      "id": "preset-23",
+      "name": "Hellfire Club",
+      "heroes": [
+        "sebastian-shaw",
+        "emma-frost",
+        "azazel",
+        "madelyne-pryor",
+        "rachel-summers"
+      ]
+    },
+    {
+      "id": "preset-24",
+      "name": "Hive-Mind",
+      "heroes": [
+        "void-knight",
+        "gwenom",
+        "venom",
+        "carnage",
+        "red-goblin"
+      ]
+    },
+    {
+      "id": "preset-25",
+      "name": "Immortal X-Men",
+      "heroes": [
+        "beast",
+        "cable",
+        "jean-grey",
+        "polaris",
+        "storm"
+      ]
+    },
+    {
+      "id": "preset-26",
+      "name": "Infestation",
+      "heroes": [
+        "spider-man-big-time",
+        "yellowjacket",
+        "black-widow",
+        "ant-man",
+        "swarm"
+      ]
+    },
+    {
+      "id": "preset-27",
+      "name": "Knowhere",
+      "heroes": [
+        "korg",
+        "cosmo",
+        "nova",
+        "thor-infinity-war",
+        "star-lord-annihilation"
+      ]
+    },
+    {
+      "id": "preset-28",
+      "name": "Mighty Avengers",
+      "heroes": [
+        "hercules",
+        "invisible-woman",
+        "scarlet-witch",
+        "vision",
+        "falcon"
+      ]
+    },
+    {
+      "id": "preset-29",
+      "name": "New Mutant",
+      "heroes": [
+        "warlock",
+        "sunspot",
+        "wolfsbane",
+        "magik",
+        "cannonball"
+      ]
+    },
+    {
+      "id": "preset-30",
+      "name": "New Avengers",
+      "heroes": [
+        "mockingbird",
+        "ronin",
+        "agent-coulson",
+        "the-thing",
+        "tigra"
+      ]
+    },
+    {
+      "id": "preset-31",
+      "name": "Nightstalker",
+      "heroes": [
+        "man-thing",
+        "moon-knight",
+        "oath",
+        "blade",
+        "agatha-harkness"
+      ]
+    },
+    {
+      "id": "preset-32",
+      "name": "Orchis",
+      "heroes": [
+        "sentinel",
+        "lady-deathstrike",
+        "scientist-supreme",
+        "omega-sentinel",
+        "nimrod"
+      ]
+    },
+    {
+      "id": "preset-33",
+      "name": "Savage Land",
+      "heroes": [
+        "sauron",
+        "ka-zar",
+        "cyclops-mighty",
+        "x-23",
+        "rogue"
+      ]
+    },
+    {
+      "id": "preset-34",
+      "name": "Secret Warrior",
+      "heroes": [
+        "yo-yo",
+        "domino",
+        "phantom-rider",
+        "quake",
+        "negasonic"
+      ]
+    },
+    {
+      "id": "preset-35",
+      "name": "Spider-Society",
+      "heroes": [
+        "spider-man-pavitr",
+        "peter-b-parker",
+        "ghost-spider",
+        "spider-man-noir",
+        "peni-parker"
+      ]
+    },
+    {
+      "id": "preset-36",
+      "name": "Starjammer",
+      "heroes": [
+        "rocket-raccoon",
+        "havok",
+        "howard-the-duck",
+        "lilandra",
+        "groot"
+      ]
+    },
+    {
+      "id": "preset-37",
+      "name": "Secret Defenders",
+      "heroes": [
+        "photon",
+        "ghost-rider-robbie",
+        "doctor-strange",
+        "black-cat",
+        "ms-marvel-hard-light"
+      ]
+    },
+    {
+      "id": "preset-38",
+      "name": "Sinister Six with Dr. Octopus",
+      "heroes": [
+        "rhino",
+        "electro",
+        "mysterio",
+        "vulture",
+        "doctor-octopus"
+      ]
+    },
+    {
+      "id": "preset-39",
+      "name": "Thunderbolt",
+      "heroes": [
+        "songbird",
+        "taskmaster",
+        "victoria-hand",
+        "ghost",
+        "hyperion"
+      ]
+    },
+    {
+      "id": "preset-40",
+      "name": "Underworld",
+      "heroes": [
+        "kingpin",
+        "nobu",
+        "mister-negative",
+        "green-goblin",
+        "taskmaster"
+      ]
+    },
+    {
+      "id": "preset-41",
+      "name": "Vigilante",
+      "heroes": [
+        "daredevil-modern",
+        "elektra",
+        "silver-sable",
+        "punisher",
+        "hit-monkey"
+      ]
+    },
+    {
+      "id": "preset-42",
+      "name": "Weapon X",
+      "heroes": [
+        "lady-deathstrike",
+        "sabretooth",
+        "omega-red",
+        "wolverine",
+        "silver-samurai"
+      ]
+    },
+    {
+      "id": "preset-43",
+      "name": "Winter Guard",
+      "heroes": [
+        "ursa-major",
+        "omega-red",
+        "darkstar",
+        "yelena-belova",
+        "red-guardian"
+      ]
+    },
+    {
+      "id": "preset-44",
+      "name": "X-Treme X-Men",
+      "heroes": [
+        "forge",
+        "nightcrawler",
+        "cyclops",
+        "gambit",
+        "sunspot"
+      ]
+    }
+  ]
+}

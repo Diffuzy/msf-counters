@@ -1,83 +1,1001 @@
-'use strict';
+"use strict";
 (() => {
-const $=id=>document.getElementById(id),KEY='msf-tower-planner-v2',OLD_KEY='msf-tower-planner-v1';
-const clone=x=>JSON.parse(JSON.stringify(x));
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=x=>String(x).normalize('NFKC').toLowerCase().replace(/ґ/g,'г').replace(/[^\p{L}\p{N}]/gu,'');
-const uid=()=>crypto.randomUUID(),blank=()=>({version:2,customTowers:[],routes:[],selectedRoutes:{}});
-const resultNames={untested:'Не перевірено',win:'Перемога',loss:'Не вдалося'};
-let catalogue,seeds,heroes,byId,local=blank(),activeTower,activeRoute,activeFloor,draft,pickerSlot,routeDialogMode,persistent=true,recoveryRaw=null;
-function notify(message,error=false){$('notice').textContent=message;$('notice').classList.toggle('error',error);$('notice').hidden=false;}
-function storageWarning(){$('storage-message').textContent='Браузер не дозволяє збереження. Зміни залишаються в пам’яті до закриття сторінки. Зроби експорт, щоб їх не втратити.';$('storage-message').classList.add('error');}
-function save(){try{if(recoveryRaw!==null){localStorage.setItem(KEY+'-recovery',recoveryRaw);recoveryRaw=null;}localStorage.setItem(KEY,JSON.stringify(local));persistent=true;}catch{persistent=false;storageWarning();}}
-function towers(){return[...seeds.towers,...local.customTowers];}
-function currentTower(){return towers().find(t=>t.id===activeTower);}
-function routesFor(towerId){const published=seeds.towers.find(t=>t.id===towerId)?.routes||[];return[...published.map(r=>({...r,towerId,shared:true})),...local.routes.filter(r=>r.towerId===towerId)];}
-function currentRoute(){return routesFor(activeTower).find(r=>r.id===activeRoute);}
-function currentFloor(){return currentRoute().floors.find(f=>f.id===activeFloor);}
-function imageMarkup(id){const h=byId[id];if(!h)return'<div class="hero"><span class="empty-portrait">+</span><span class="hero-name">На вибір</span></div>';return`<div class="hero">${h.image?`<img class="portrait" src="${esc(h.image)}" alt="${esc(h.name)}" title="${esc(h.name+' ['+h.uk+']')}" width="64" height="95" loading="lazy">`:`<span class="empty-portrait initials" title="Портрет ще не додано">${esc(h.name)}</span>`}<span class="hero-name">${esc(h.name)}</span></div>`;}
-function selectRoute(routeId){const number=currentFloor()?.number||1;activeRoute=routeId;const route=currentRoute();activeFloor=(route.floors.find(f=>f.number===number)||route.floors[0]).id;local.selectedRoutes[activeTower]=routeId;save();render();}
-function render(){const tower=currentTower(),available=routesFor(activeTower);if(!available.some(r=>r.id===activeRoute))activeRoute=available[0].id;const route=currentRoute(),floors=[...route.floors].sort((a,b)=>a.number-b.number);if(!floors.some(f=>f.id===activeFloor))activeFloor=floors[0].id;const floor=currentFloor();
- $('tower-select').innerHTML=towers().map(t=>`<option value="${esc(t.id)}" ${t.id===activeTower?'selected':''}>${esc(t.name)}${t.difficulty?' · '+esc(t.difficulty):''}</option>`).join('');
- $('route-list').innerHTML=available.map(r=>`<label class="route-card ${r.id===activeRoute?'active':''}"><input type="radio" name="route" value="${esc(r.id)}" ${r.id===activeRoute?'checked':''}><span><strong>${esc(r.name)}</strong><small>${r.floors.length} поверхів · повний маршрут</small><small>${r.shared?'Опублікований':'Мій варіант · цей браузер'}</small></span></label>`).join('');
- $('route-actions').innerHTML=route.shared?'':`<button class="small" data-route-action="rename">Змінити назву</button><button class="small" data-route-action="delete" ${available.length===1?'disabled title="У вежі має залишитися хоча б один маршрут"':''}>Прибрати мій варіант</button>`;
- $('add-floor').disabled=route.shared||floors.length>=100;$('add-floor').title=route.shared?'Спочатку створи свій варіант проходження':'';
- $('floor-list').innerHTML=floors.map(f=>`<button class="floor-button" data-floor="${esc(f.id)}" ${f.id===activeFloor?'aria-current="true"':''}><strong>Поверх ${f.number}</strong><small>${esc(f.packName||'Склад ще не визначено')}</small></button>`).join('');
- const index=floors.findIndex(f=>f.id===activeFloor),allKnown=floor.heroes.every(Boolean);
- $('floor-content').innerHTML=floors.map((f,i)=>floorMarkup(tower,route,f,floors,i)).join('');
- try{history.replaceState(null,'','#'+[activeTower,activeRoute,activeFloor].map(encodeURIComponent).join('/'));}catch{}
-}
-function floorMarkup(tower,route,floor,floors,index){const allKnown=floor.heroes.every(Boolean);return `<article class="floor-section ${floor.id===activeFloor?'active':''}" data-floor-section="${esc(floor.id)}" aria-labelledby="heading-${esc(floor.id)}"><div class="floor-heading"><div><h2 id="heading-${esc(floor.id)}">Поверх ${floor.number}</h2><p>${esc(tower.name)}${tower.difficulty?' · '+esc(tower.difficulty):''}</p></div><span class="pill">${esc(route.name)}</span></div><div class="enemy"><div class="enemy-title"><h3>Пак для поверху</h3><span class="power">${floor.power==null?'Сила не вказана':Number(floor.power).toLocaleString('uk-UA')}</span></div>${floor.packName?`<p class="base-name">${esc(floor.packName)}</p>`:''}<div class="squad">${floor.heroes.map(imageMarkup).join('')}</div><div class="pack-result"><span class="badge ${floor.result==='win'?'win':floor.result==='loss'?'loss':''}">${resultNames[floor.result]||resultNames.untested}</span></div>${floor.notes?`<p class="floor-notes">${esc(floor.notes)}</p>`:''}${!allKnown?'<p class="hint">Незаповнені місця можна обрати в редакторі свого маршруту.</p>':''}</div>${route.shared?'':`<button class="primary" data-action="edit-pack" data-pack-floor="${esc(floor.id)}">Редагувати пак цього поверху</button>`}<div class="floor-controls"><button data-action="prev-floor" ${index===0?'disabled':''}>Попередній поверх</button><span class="muted">${index+1} / ${floors.length}</span><button data-action="next-floor" ${index===floors.length-1?'disabled':''}>Наступний поверх</button></div></article>`;}
-function routeDialog(mode){routeDialogMode=mode;const r=currentRoute();$('route-dialog-title').textContent=mode==='rename'?'Назва свого маршруту':'Свій варіант проходження';$('route-name').value=mode==='rename'?r.name:r.name+' · мій';$('route-dialog-hint').textContent=mode==='rename'?'Зміна назви не змінює склади.':`Копія всього маршруту «${r.name}»: ${r.floors.length} поверхів. Після збереження можна редагувати свої паки.`;$('route-dialog').showModal();}
-function openEditor(){if(currentRoute().shared)return;const floor=currentFloor();draft=clone(floor);$('editor-title').textContent='Пак · поверх '+floor.number;$('editor-context').textContent='Твій маршрут: '+currentRoute().name;$('pack-title').value=draft.packName||'';$('pack-power').value=draft.power??'';$('pack-result').value=draft.result||'untested';$('pack-notes').value=draft.notes||'';$('preset').value='';$('editor-error').textContent='';renderSlots();$('editor').showModal();}
-function renderSlots(){$('editor-slots').innerHTML=draft.heroes.map((id,i)=>`<button type="button" class="slot-button" data-slot="${i}" aria-label="Місце ${i+1}: ${esc(byId[id]?.name||'обрати героя')}">${imageMarkup(id)}</button>`).join('');}
-function renderPicker(){const q=norm($('hero-search').value),list=heroes.filter(h=>h.search.includes(q));$('picker-count').textContent=`${list.length} героїв`;$('hero-grid').innerHTML=list.map(h=>`<button type="button" class="pick ${draft.heroes[pickerSlot]===h.id?'selected':''}" data-hero="${esc(h.id)}" ${draft.heroes.includes(h.id)&&draft.heroes[pickerSlot]!==h.id?'disabled title="Уже є в цьому паку"':''}>${imageMarkup(h.id)}</button>`).join('')||'<p class="muted">Героя не знайдено.</p>';}
-function chooseHero(id){if(draft.heroes[pickerSlot]!==id){const previous=byId[draft.heroes[pickerSlot]];if(previous&&$('pack-title').value.includes(previous.name))$('pack-title').value=$('pack-title').value.replace(previous.name,byId[id]?.name||'На вибір');draft.heroes[pickerSlot]=id;$('pack-power').value='';$('pack-result').value='untested';}$('hero-picker').close();renderSlots();}
-function power(value){if(value===''||value==null)return null;const n=Number(value);if(!Number.isSafeInteger(n)||n<0||n>999999999999)throw Error('Сила має бути цілим невід’ємним числом.');return n;}
-const validId=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(x)&&!['__proto__','constructor','prototype'].includes(x);
-function text(x,max=3000){if(typeof x!=='string'||x.length>max)throw Error('Некоректний текст у файлі.');return x;}
-function squad(ids){if(!Array.isArray(ids)||ids.length!==5||ids.some(id=>id!==null&&!byId[id])||new Set(ids.filter(Boolean)).size!==ids.filter(Boolean).length)throw Error('Некоректний склад: потрібні п’ять місць без повторів і лише відомі герої.');return[...ids];}
-function cleanFloor(f){if(!f||!validId(f.id)||!Number.isInteger(f.number)||f.number<1||f.number>999)throw Error('Некоректний поверх.');const result=f.result||'untested';if(!Object.hasOwn(resultNames,result))throw Error('Некоректний результат.');return{id:f.id,number:f.number,heroes:squad(f.heroes),packName:text(f.packName||'',150),power:power(f.power),notes:text(f.notes||''),result};}
-function cleanLocal(raw){if(!raw||raw.version!==2||!Array.isArray(raw.customTowers)||!Array.isArray(raw.routes)||raw.customTowers.length>100||raw.routes.length>500)throw Error('Непідтримуваний формат даних.');const out=blank(),towerIds=new Set(seeds.towers.map(t=>t.id)),routeIds=new Set(seeds.towers.flatMap(t=>t.routes.map(r=>r.id)));
- out.customTowers=raw.customTowers.map(t=>{if(!t||!validId(t.id)||towerIds.has(t.id))throw Error('Некоректна вежа.');towerIds.add(t.id);return{id:t.id,name:text(t.name,100),difficulty:text(t.difficulty||'',60)};});
- out.routes=raw.routes.map(r=>{if(!r||!validId(r.id)||routeIds.has(r.id)||!towerIds.has(r.towerId)||!Array.isArray(r.floors)||!r.floors.length||r.floors.length>100)throw Error('Некоректний маршрут.');routeIds.add(r.id);const floors=r.floors.map(cleanFloor);if(new Set(floors.map(f=>f.id)).size!==floors.length||new Set(floors.map(f=>f.number)).size!==floors.length)throw Error('Повтор поверху в маршруті.');return{id:r.id,towerId:r.towerId,name:text(r.name,100),floors,updatedAt:text(r.updatedAt||'',60)};});
- for(const t of out.customTowers)if(!out.routes.some(r=>r.towerId===t.id))throw Error('У вежі немає маршруту.');
- for(const[id,rid]of Object.entries(raw.selectedRoutes||{})){if(!validId(id)||!validId(rid))continue;if(out.routes.some(r=>r.towerId===id&&r.id===rid)||seeds.towers.some(t=>t.id===id&&t.routes.some(r=>r.id===rid)))out.selectedRoutes[id]=rid;}
- return out;
-}
-function migrateOld(raw){if(!raw||raw.version!==1||!Array.isArray(raw.customTowers)||!Array.isArray(raw.variants))throw Error('Непідтримуваний старий формат.');const out=blank();const oldTowers=[...seeds.towers.map(t=>({id:t.id,name:t.name,difficulty:t.difficulty,floors:t.routes[0].floors.map(f=>({...f,baseHeroes:f.heroes,note:f.notes}))})),...raw.customTowers];
- const floorsFor=t=>[...t.floors,...(raw.extraFloors?.[t.id]||[])].map(f=>{const merged={...f,...raw.floorOverrides?.[t.id+':'+f.id]};return cleanFloor({...merged,heroes:merged.baseHeroes||merged.enemies||merged.heroes,notes:merged.note||merged.notes||''});});
- for(const t of oldTowers.filter(t=>seeds.towers.some(s=>s.id===t.id))){if(Object.keys(raw.floorOverrides||{}).some(k=>k.startsWith(t.id+':'))||(raw.extraFloors?.[t.id]||[]).length)out.routes.push({id:uid(),towerId:t.id,name:'Локальні зміни зі старої версії',floors:floorsFor(t),updatedAt:new Date().toISOString()});}
- for(const t of raw.customTowers){out.customTowers.push({id:t.id,name:t.name,difficulty:t.difficulty||''});out.routes.push({id:uid(),towerId:t.id,name:'Варіант зі старої версії',floors:floorsFor(t),updatedAt:new Date().toISOString()});}
- for(const v of raw.variants){const t=oldTowers.find(t=>t.id===v.towerId);if(!t)throw Error('Вежу зі старого запису не знайдено.');const floors=floorsFor(t);const index=floors.findIndex(f=>f.id===v.floorId);if(index<0)throw Error('Поверх зі старого запису не знайдено.');floors[index]=cleanFloor({...floors[index],heroes:v.heroes,packName:v.name,notes:v.notes||'',power:v.power,result:v.result});out.routes.push({id:uid(),towerId:t.id,name:'Перенесено: '+String(v.name).slice(0,85),floors,updatedAt:new Date().toISOString()});}
- return cleanLocal(out);
-}
-function exportData(){const payload={format:'msf-tower-planner',version:2,exportedAt:new Date().toISOString(),data:local};const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='msf-towers-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Експорт містить твої повні маршрути з усіма поверхами.');}
-async function importData(e){const file=e.target.files[0];if(!file)return;try{if(file.size>2_000_000)throw Error('Файл завеликий. Максимум — 2 МБ.');const payload=JSON.parse(await file.text());if(payload.format!=='msf-tower-planner'||![1,2].includes(payload.version))throw Error('Потрібен JSON із цієї сторінки.');const incoming=payload.version===1?migrateOld(payload.data):cleanLocal(payload.data),merged=clone(local);for(const t of incoming.customTowers)if(!merged.customTowers.some(x=>x.id===t.id))merged.customTowers.push(t);let added=0;for(const r of incoming.routes)if(!merged.routes.some(x=>x.id===r.id)){merged.routes.push(r);added++;}local=cleanLocal(merged);save();render();notify(`Додано повних маршрутів: ${added}. Наявні варіанти не перезаписані.`);}catch(error){notify('Не вдалося імпортувати: '+error.message,true);}finally{e.target.value='';}}
-function bind(){document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)$(b.dataset.close).close();});
- $('tower-select').addEventListener('change',e=>{activeTower=e.target.value;activeRoute=local.selectedRoutes[activeTower]||routesFor(activeTower)[0].id;activeFloor=null;render();});
- $('route-list').addEventListener('change',e=>{if(e.target.name==='route')selectRoute(e.target.value);});
- $('floor-list').addEventListener('click',e=>{const b=e.target.closest('[data-floor]');if(b){activeFloor=b.dataset.floor;render();}});
- $('clone-route').addEventListener('click',()=>routeDialog('clone'));
- $('route-actions').addEventListener('click',e=>{const b=e.target.closest('[data-route-action]');if(!b||currentRoute().shared)return;if(b.dataset.routeAction==='rename')routeDialog('rename');else if(b.dataset.routeAction==='delete'&&routesFor(activeTower).length>1)$('delete-dialog').showModal();});
- $('route-form').addEventListener('submit',e=>{e.preventDefault();const name=$('route-name').value.trim();if(!name)return;if(routeDialogMode==='rename'){const r=local.routes.find(r=>r.id===activeRoute);r.name=name;r.updatedAt=new Date().toISOString();}else{const source=currentRoute(),r={id:uid(),towerId:activeTower,name,floors:source.floors.map(f=>({...clone(f),result:'untested'})),updatedAt:new Date().toISOString()};local.routes.push(r);activeRoute=r.id;local.selectedRoutes[activeTower]=r.id;}save();$('route-dialog').close();render();notify(persistent?'Повний маршрут збережено в цьому браузері.':'Маршрут створено. Зроби експорт для збереження.',!persistent);});
- $('floor-content').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const action=b.dataset.action;if(action==='clone-route')routeDialog('clone');else if(action==='edit-pack'){if(b.dataset.packFloor&&currentRoute().floors.some(f=>f.id===b.dataset.packFloor))activeFloor=b.dataset.packFloor;openEditor();}else{const fs=[...currentRoute().floors].sort((a,b)=>a.number-b.number),i=fs.findIndex(f=>f.id===activeFloor),next=action==='prev-floor'?fs[i-1]:action==='next-floor'?fs[i+1]:null;if(next){activeFloor=next.id;render();}}});
- $('editor-slots').addEventListener('click',e=>{const b=e.target.closest('[data-slot]');if(b){pickerSlot=Number(b.dataset.slot);$('hero-search').value='';renderPicker();$('hero-picker').showModal();$('hero-search').focus();}});
- $('hero-search').addEventListener('input',renderPicker);$('hero-grid').addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(b&&!b.disabled)chooseHero(b.dataset.hero);});$('empty-slot').addEventListener('click',()=>chooseHero(null));
- $('preset').addEventListener('change',e=>{const p=catalogue.presets.find(p=>p.id===e.target.value);if(!p)return;draft.heroes=[...p.heroes];if(!$('pack-title').value.trim()||$('pack-title').value===draft.packName)$('pack-title').value=p.name;$('pack-power').value='';$('pack-result').value='untested';renderSlots();});
- $('editor-form').addEventListener('submit',e=>{e.preventDefault();try{const route=local.routes.find(r=>r.id===activeRoute);if(!route)throw Error('Редагувати можна лише свій маршрут.');const packName=$('pack-title').value.trim();if(!packName)throw Error('Вкажи назву паку.');const updated=cleanFloor({...draft,packName,power:power($('pack-power').value),result:$('pack-result').value,notes:$('pack-notes').value.trim()});if(!updated.heroes.some(Boolean))throw Error('Обери хоча б одного героя.');const i=route.floors.findIndex(f=>f.id===activeFloor);route.floors[i]=updated;route.updatedAt=new Date().toISOString();save();$('editor').close();render();notify(persistent?'Пак збережено у твоєму маршруті.':'Зміни застосовано. Зроби експорт.',!persistent);}catch(error){$('editor-error').textContent=error.message;}});
- $('confirm-delete').addEventListener('click',()=>{if(currentRoute().shared||routesFor(activeTower).length<2)return;local.routes=local.routes.filter(r=>r.id!==activeRoute);activeRoute=routesFor(activeTower)[0].id;local.selectedRoutes[activeTower]=activeRoute;save();$('delete-dialog').close();render();notify('Локальний маршрут прибрано.');});
- $('new-tower').addEventListener('click',()=>{$('new-tower-form').reset();$('new-tower-dialog').showModal();});
- $('new-tower-form').addEventListener('submit',e=>{e.preventDefault();const name=$('new-name').value.trim(),count=Number($('new-floors').value);if(!name||!Number.isInteger(count)||count<1||count>100)return;const t={id:uid(),name,difficulty:$('new-difficulty').value.trim()},r={id:uid(),towerId:t.id,name:'Мій варіант 1',floors:Array.from({length:count},(_,i)=>({id:'floor-'+(i+1),number:i+1,heroes:[null,null,null,null,null],power:null,packName:'',notes:'',result:'untested'})),updatedAt:new Date().toISOString()};local.customTowers.push(t);local.routes.push(r);activeTower=t.id;activeRoute=r.id;activeFloor=r.floors[0].id;local.selectedRoutes[t.id]=r.id;save();$('new-tower-dialog').close();render();});
- $('add-floor').addEventListener('click',()=>{const r=local.routes.find(r=>r.id===activeRoute);if(!r||r.floors.length>=100)return;const number=Math.max(...r.floors.map(f=>f.number))+1;if(number>999)return;const f={id:uid(),number,heroes:[null,null,null,null,null],power:null,packName:'',notes:'',result:'untested'};r.floors.push(f);activeFloor=f.id;save();render();openEditor();});
- $('export').addEventListener('click',exportData);$('import').addEventListener('change',importData);
- document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement){const img=e.target,span=document.createElement('span');span.className='empty-portrait initials';span.textContent=img.alt;span.title='Портрет не завантажився';img.replaceWith(span);}},true);
-}
-async function init(){try{const responses=await Promise.all([fetch('catalog.json?v=2',{cache:'no-cache'}),fetch('towers.json?v=2',{cache:'no-cache'})]);if(responses.some(r=>!r.ok))throw Error('Не вдалося отримати дані сайту.');[catalogue,seeds]=await Promise.all(responses.map(r=>r.json()));heroes=catalogue.heroes.map(h=>({...h,search:norm([h.name,h.uk,...(h.aliases||[])].join(' '))})).sort((a,b)=>a.name.localeCompare(b.name));byId=Object.fromEntries(heroes.map(h=>[h.id,h]));
- try{const raw=localStorage.getItem(KEY),old=raw?null:localStorage.getItem(OLD_KEY);if(raw){try{local=cleanLocal(JSON.parse(raw));}catch(error){recoveryRaw=raw;throw error;}}else if(old){local=migrateOld(JSON.parse(old));save();notify('Па́ки зі старої версії перенесено в окремі повні маршрути. Початковий запис збережено.');}}catch(error){notify('Попередні локальні дані не завантажені: '+error.message+' Початковий запис збережено.',true);}
- const hash=location.hash.slice(1).split('/').map(x=>{try{return decodeURIComponent(x);}catch{return '';}});activeTower=towers().some(t=>t.id===hash[0])?hash[0]:seeds.towers[0].id;const available=routesFor(activeTower);activeRoute=available.some(r=>r.id===hash[1])?hash[1]:local.selectedRoutes[activeTower]||available[0].id;activeFloor=hash[2]||(hash[1]?.startsWith('floor-')?hash[1]:null);
- $('preset').innerHTML='<option value="">Обрати команду…</option>'+catalogue.presets.map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('');for(const id of['tower-select','new-tower','clone-route','export','import'])$(id).disabled=false;bind();render();
- }catch(error){$('floor-content').textContent='Не вдалося завантажити сторінку: '+error.message;}}
-init();
-})();
+  const $ = (id) => document.getElementById(id),
+    KEY = "msf-tower-planner-v3",
+    V2_KEY = "msf-tower-planner-v2",
+    OLD_KEY = "msf-tower-planner-v1";
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+  const esc = (x) =>
+    String(x ?? "").replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+  const norm = (x) =>
+    String(x)
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/ґ/g, "г")
+      .replace(/[^\p{L}\p{N}]/gu, "");
+  const uid = () => crypto.randomUUID(),
+    blank = MsfTower.blank;
+  const resultNames = {
+    untested: "Не перевірено",
+    win: "Перемога",
+    loss: "Не вдалося",
+  };
+  const repository = MsfStorage.create(
+    {
+      getItem: (key) => localStorage.getItem(key),
+      setItem: (key, value) => localStorage.setItem(key, value),
+    },
+    KEY,
+  );
+  let catalogue,
+    seeds,
+    heroes,
+    byId,
+    local = blank(),
+    activeTower,
+    activeBlock,
+    activeRoute,
+    activeFloor,
+    draft,
+    pickerSlot,
+    routeDialogMode,
+    persistent = true,
+    recoveryRaw = null;
+  function notify(message, error = false) {
+    $("notice").textContent = message;
+    $("notice").classList.toggle("error", error);
+    $("notice").hidden = false;
+  }
+  function storageWarning() {
+    $("storage-message").textContent =
+      "Браузер не дозволяє збереження. Зміни залишаються в пам’яті до закриття сторінки. Зроби експорт, щоб їх не втратити.";
+    $("storage-message").classList.add("error");
+  }
+  function save() {
+    try {
+      if (recoveryRaw !== null) {
+        repository.backup(recoveryRaw);
+        recoveryRaw = null;
+      }
+      repository.write(local);
+      persistent = true;
+    } catch {
+      persistent = false;
+      storageWarning();
+    }
+  }
+  function towers() {
+    return [...seeds.towers, ...local.customTowers];
+  }
+  function currentTower() {
+    return towers().find((t) => t.id === activeTower);
+  }
+  function blocksFor(towerId) {
+    return MsfTower.blocksFor(seeds, local, towerId);
+  }
+  function currentBlock() {
+    return blocksFor(activeTower).find((b) => b.id === activeBlock);
+  }
+  function routesFor(towerId) {
+    return MsfTower.routesFor(seeds, local, towerId, activeBlock);
+  }
+  function selectionKey() {
+    return MsfTower.key(activeTower, activeBlock);
+  }
+  function activateBlock(id) {
+    activeBlock = id;
+    local.selectedBlocks[activeTower] = id;
+    const available = routesFor(activeTower);
+    activeRoute = available.some(
+      (r) => r.id === local.selectedRoutes[selectionKey()],
+    )
+      ? local.selectedRoutes[selectionKey()]
+      : available[0]?.id;
+    activeFloor = null;
+    save();
+    render();
+  }
+  function currentRoute() {
+    return routesFor(activeTower).find((r) => r.id === activeRoute);
+  }
+  function currentFloor() {
+    return currentRoute()?.floors.find((f) => f.id === activeFloor);
+  }
+  function imageMarkup(id) {
+    const h = byId[id];
+    if (!h)
+      return '<div class="hero"><span class="empty-portrait">+</span><span class="hero-name">На вибір</span></div>';
+    return `<div class="hero">${h.image ? `<img class="portrait" src="${esc(h.image)}" alt="${esc(h.name)}" title="${esc(h.name + " [" + h.uk + "]")}" width="64" height="95" loading="lazy">` : `<span class="empty-portrait initials" title="Портрет ще не додано">${esc(h.name)}</span>`}<span class="hero-name">${esc(h.name)}</span></div>`;
+  }
+  function selectRoute(routeId) {
+    const number = currentFloor()?.number || 1;
+    activeRoute = routeId;
+    const route = currentRoute();
+    activeFloor = (
+      route.floors.find((f) => f.number === number) || route.floors[0]
+    ).id;
+    local.selectedRoutes[selectionKey()] = routeId;
+    save();
+    render();
+  }
+  function render() {
+    const tower = currentTower(),
+      available = routesFor(activeTower);
+    if (!available.some((r) => r.id === activeRoute))
+      activeRoute = available[0]?.id;
+    $("block-select").innerHTML = blocksFor(activeTower)
+      .map(
+        (b) =>
+          `<option value="${esc(b.id)}" ${b.id === activeBlock ? "selected" : ""}>Кімнати ${b.start}–${b.start + b.size - 1}</option>`,
+      )
+      .join("");
+    const route = currentRoute(),
+      floors = [...route.floors].sort((a, b) => a.number - b.number);
+    if (!floors.some((f) => f.id === activeFloor)) activeFloor = floors[0].id;
+    const floor = currentFloor();
+    $("tower-select").innerHTML = towers()
+      .map(
+        (t) =>
+          `<option value="${esc(t.id)}" ${t.id === activeTower ? "selected" : ""}>${esc(t.name)}${t.difficulty ? " · " + esc(t.difficulty) : ""}</option>`,
+      )
+      .join("");
+    $("route-list").innerHTML = available
+      .map(
+        (r) =>
+          `<label class="route-card ${r.id === activeRoute ? "active" : ""}"><input type="radio" name="route" value="${esc(r.id)}" ${r.id === activeRoute ? "checked" : ""}><span><strong>${esc(r.name)}</strong><small>${r.floors.length} кімнат · цей блок</small><small>${r.shared ? "Опублікований" : "Мій варіант · цей браузер"}</small></span></label>`,
+      )
+      .join("");
+    $("route-rule").textContent =
+      `Обери один варіант для кімнат ${currentBlock().start}–${currentBlock().start + currentBlock().size - 1}. Персонажі в межах блоку не повторюються. Після скидання наступний блок має власні варіанти.`;
+    if (route.needsReview)
+      notify(
+        "Перенесений варіант має повтори персонажів. Виправ їх перед збереженням.",
+        true,
+      );
+    $("route-actions").innerHTML = route.shared
+      ? ""
+      : `<button class="small" data-route-action="rename">Змінити назву</button><button class="small" data-route-action="delete" ${available.length === 1 ? 'disabled title="У вежі має залишитися хоча б один маршрут"' : ""}>Прибрати мій варіант</button>`;
+    $("add-floor").hidden = true;
+    $("floor-list").innerHTML = floors
+      .map(
+        (f) =>
+          `<button class="floor-button" data-floor="${esc(f.id)}" ${f.id === activeFloor ? 'aria-current="true"' : ""}><strong>Кімната ${f.number}</strong><small>${esc(f.packName || "Склад ще не визначено")}</small></button>`,
+      )
+      .join("");
+    const index = floors.findIndex((f) => f.id === activeFloor),
+      allKnown = floor.heroes.every(Boolean);
+    $("floor-content").innerHTML = floors
+      .map((f, i) => floorMarkup(tower, route, f, floors, i))
+      .join("");
+    try {
+      history.replaceState(
+        null,
+        "",
+        "#" +
+          [activeTower, activeBlock, activeRoute, activeFloor]
+            .map(encodeURIComponent)
+            .join("/"),
+      );
+    } catch {}
+  }
+  function floorMarkup(tower, route, floor, floors, index) {
+    const allKnown = floor.heroes.every(Boolean);
+    return `<article class="floor-section ${floor.id === activeFloor ? "active" : ""}" data-floor-section="${esc(floor.id)}" aria-labelledby="heading-${esc(floor.id)}"><div class="floor-heading"><div><h2 id="heading-${esc(floor.id)}">Кімната ${floor.number}</h2><p>${esc(tower.name)}${tower.difficulty ? " · " + esc(tower.difficulty) : ""}</p></div><span class="pill">${esc(route.name)}</span></div><div class="enemy"><div class="enemy-title"><h3>Пак для кімнати</h3><span class="power">${floor.power == null ? "Сила не вказана" : Number(floor.power).toLocaleString("uk-UA")}</span></div>${floor.packName ? `<p class="base-name">${esc(floor.packName)}</p>` : ""}<div class="squad">${floor.heroes.map(imageMarkup).join("")}</div><div class="pack-result"><span class="badge ${floor.result === "win" ? "win" : floor.result === "loss" ? "loss" : ""}">${resultNames[floor.result] || resultNames.untested}</span></div>${floor.notes ? `<p class="floor-notes">${esc(floor.notes)}</p>` : ""}${!allKnown ? '<p class="hint">Незаповнені місця можна обрати в редакторі свого маршруту.</p>' : ""}</div>${route.shared ? "" : `<button class="primary" data-action="edit-pack" data-pack-floor="${esc(floor.id)}">Редагувати пак цього кімнати</button>`}<div class="floor-controls"><button data-action="prev-floor" ${index === 0 ? "disabled" : ""}>Попередній поверх</button><span class="muted">${index + 1} / ${floors.length}</span><button data-action="next-floor" ${index === floors.length - 1 ? "disabled" : ""}>Наступний поверх</button></div></article>`;
+  }
+  function routeDialog(mode) {
+    routeDialogMode = mode;
+    const r = currentRoute();
+    $("route-dialog-title").textContent =
+      mode === "rename" ? "Назва свого маршруту" : "Свій варіант проходження";
+    $("route-name").value = mode === "rename" ? r.name : r.name + " · мій";
+    $("route-dialog-hint").textContent =
+      mode === "rename"
+        ? "Зміна назви не змінює склади."
+        : `Копія всього блоку «${r.name}»: ${r.floors.length} кімнат. Після збереження можна редагувати свої паки.`;
+    $("route-dialog").showModal();
+  }
+  function openEditor() {
+    if (currentRoute().shared) return;
+    const floor = currentFloor();
+    draft = clone(floor);
+    $("editor-title").textContent = "Пак · поверх " + floor.number;
+    $("editor-context").textContent = "Твій маршрут: " + currentRoute().name;
+    $("pack-title").value = draft.packName || "";
+    $("pack-power").value = draft.power ?? "";
+    $("pack-result").value = draft.result || "untested";
+    $("pack-notes").value = draft.notes || "";
+    $("preset").value = "";
+    $("editor-error").textContent = "";
+    renderSlots();
+    $("editor").showModal();
+  }
+  function renderSlots() {
+    $("editor-slots").innerHTML = draft.heroes
+      .map(
+        (id, i) =>
+          `<button type="button" class="slot-button" data-slot="${i}" aria-label="Місце ${i + 1}: ${esc(byId[id]?.name || "обрати героя")}">${imageMarkup(id)}</button>`,
+      )
+      .join("");
+  }
+  function renderPicker() {
+    const used = new Set(
+      currentRoute()
+        .floors.filter((f) => f.id !== draft.id)
+        .flatMap((f) => f.heroes)
+        .filter(Boolean),
+    );
+    const q = norm($("hero-search").value),
+      list = heroes.filter((h) => h.search.includes(q));
+    $("picker-count").textContent = `${list.length} героїв`;
+    $("hero-grid").innerHTML =
+      list
+        .map(
+          (h) =>
+            `<button type="button" class="pick ${draft.heroes[pickerSlot] === h.id ? "selected" : ""}" data-hero="${esc(h.id)}" ${used.has(h.id) || (draft.heroes.includes(h.id) && draft.heroes[pickerSlot] !== h.id) ? 'disabled title="Уже використаний у цьому блоці"' : ""}>${imageMarkup(h.id)}</button>`,
+        )
+        .join("") || '<p class="muted">Героя не знайдено.</p>';
+  }
+  function chooseHero(id) {
+    if (draft.heroes[pickerSlot] !== id) {
+      const previous = byId[draft.heroes[pickerSlot]];
+      if (previous && $("pack-title").value.includes(previous.name))
+        $("pack-title").value = $("pack-title").value.replace(
+          previous.name,
+          byId[id]?.name || "На вибір",
+        );
+      draft.heroes[pickerSlot] = id;
+      $("pack-power").value = "";
+      $("pack-result").value = "untested";
+    }
+    $("hero-picker").close();
+    renderSlots();
+  }
+  function power(value) {
+    if (value === "" || value == null) return null;
+    const n = Number(value);
+    if (!Number.isSafeInteger(n) || n < 0 || n > 999999999999)
+      throw Error("Сила має бути цілим невід’ємним числом.");
+    return n;
+  }
+  const validId = (x) =>
+    typeof x === "string" &&
+    /^[a-zA-Z0-9_-]{1,100}$/.test(x) &&
+    !["__proto__", "constructor", "prototype"].includes(x);
+  function text(x, max = 3000) {
+    if (typeof x !== "string" || x.length > max)
+      throw Error("Некоректний текст у файлі.");
+    return x;
+  }
+  function squad(ids) {
+    if (
+      !Array.isArray(ids) ||
+      ids.length !== 5 ||
+      ids.some((id) => id !== null && !byId[id]) ||
+      new Set(ids.filter(Boolean)).size !== ids.filter(Boolean).length
+    )
+      throw Error(
+        "Некоректний склад: потрібні п’ять місць без повторів і лише відомі герої.",
+      );
+    return [...ids];
+  }
+  function cleanFloor(f) {
+    if (
+      !f ||
+      !validId(f.id) ||
+      !Number.isInteger(f.number) ||
+      f.number < 1 ||
+      f.number > 999
+    )
+      throw Error("Некоректний поверх.");
+    const result = f.result || "untested";
+    if (!Object.hasOwn(resultNames, result))
+      throw Error("Некоректний результат.");
+    return {
+      id: f.id,
+      number: f.number,
+      heroes: squad(f.heroes),
+      packName: text(f.packName || "", 150),
+      power: power(f.power),
+      notes: text(f.notes || ""),
+      result,
+    };
+  }
+  function cleanLocal(raw) {
+    if (
+      !raw ||
+      raw.version !== 3 ||
+      !Array.isArray(raw.customTowers) ||
+      !Array.isArray(raw.customBlocks) ||
+      !Array.isArray(raw.routes) ||
+      raw.customTowers.length > 100 ||
+      raw.routes.length > 500 ||
+      raw.customBlocks.length > 500
+    )
+      throw Error("Непідтримуваний формат даних.");
+    const out = blank(),
+      towerIds = new Set(seeds.towers.map((t) => t.id)),
+      routeIds = new Set(
+        seeds.towers.flatMap((t) =>
+          t.blocks.flatMap((b) => b.routes.map((r) => r.id)),
+        ),
+      );
+    out.customTowers = raw.customTowers.map((t) => {
+      if (!t || !validId(t.id) || towerIds.has(t.id))
+        throw Error("Некоректна вежа.");
+      towerIds.add(t.id);
+      return {
+        id: t.id,
+        name: text(t.name, 100),
+        difficulty: text(t.difficulty || "", 60),
+      };
+    });
+    out.customBlocks = raw.customBlocks.map((b) => {
+      if (!b || !validId(b.id) || !towerIds.has(b.towerId))
+        throw Error("Некоректний блок.");
+      return {
+        id: b.id,
+        towerId: b.towerId,
+        start: b.start,
+        size: b.size,
+        revision: 1,
+        ...(b.legacy ? { legacy: true } : {}),
+      };
+    });
+    for (const id of towerIds) {
+      const blocks = MsfTower.blocksFor(seeds, out, id);
+      if (!blocks.length) throw Error("У вежі немає блоку.");
+      MsfTower.validateBlocks(blocks);
+    }
+    out.routes = raw.routes.map((r) => {
+      if (
+        !r ||
+        !validId(r.id) ||
+        routeIds.has(r.id) ||
+        !towerIds.has(r.towerId) ||
+        !validId(r.blockId) ||
+        !Array.isArray(r.floors) ||
+        !r.floors.length ||
+        r.floors.length > 100
+      )
+        throw Error("Некоректний варіант блоку.");
+      routeIds.add(r.id);
+      const floors = r.floors.map(cleanFloor),
+        block = MsfTower.blocksFor(seeds, out, r.towerId).find(
+          (b) => b.id === r.blockId,
+        ),
+        route = {
+          id: r.id,
+          towerId: r.towerId,
+          blockId: r.blockId,
+          name: text(r.name, 100),
+          floors,
+          updatedAt: text(r.updatedAt || "", 60),
+        };
+      const conflicts = MsfTower.validateRoute(
+        route,
+        block,
+        new Set(heroes.map((h) => h.id)),
+        { allowConflicts: !!r.needsReview },
+      );
+      if (conflicts.length) route.needsReview = true;
+      if (
+        r.basedOn &&
+        validId(r.basedOn.id) &&
+        Number.isInteger(r.basedOn.revision) &&
+        r.basedOn.revision > 0
+      )
+        route.basedOn = { id: r.basedOn.id, revision: r.basedOn.revision };
+      return route;
+    });
+    for (const id of towerIds)
+      for (const b of MsfTower.blocksFor(seeds, out, id)) {
+        const routes = MsfTower.routesFor(seeds, out, id, b.id);
+        if (!routes.length) throw Error("У блоці немає варіанта.");
+        const k = MsfTower.key(id, b.id),
+          rid = raw.selectedRoutes?.[k];
+        if (routes.some((r) => r.id === rid)) out.selectedRoutes[k] = rid;
+      }
+    for (const [id, bid] of Object.entries(raw.selectedBlocks || {}))
+      if (
+        towerIds.has(id) &&
+        MsfTower.blocksFor(seeds, out, id).some((b) => b.id === bid)
+      )
+        out.selectedBlocks[id] = bid;
+    return out;
+  }
+  function migrateOld(raw) {
+    if (
+      !raw ||
+      raw.version !== 1 ||
+      !Array.isArray(raw.customTowers) ||
+      !Array.isArray(raw.variants)
+    )
+      throw Error("Непідтримуваний старий формат.");
+    const out = {
+      version: 2,
+      customTowers: [],
+      routes: [],
+      selectedRoutes: {},
+    };
+    const oldTowers = [
+      ...seeds.towers.map((t) => ({
+        id: t.id,
+        name: t.name,
+        difficulty: t.difficulty,
+        floors: t.blocks[0].routes[0].floors.map((f) => ({
+          ...f,
+          baseHeroes: f.heroes,
+          note: f.notes,
+        })),
+      })),
+      ...raw.customTowers,
+    ];
+    const floorsFor = (t) =>
+      [...t.floors, ...(raw.extraFloors?.[t.id] || [])].map((f) => {
+        const merged = { ...f, ...raw.floorOverrides?.[t.id + ":" + f.id] };
+        return cleanFloor({
+          ...merged,
+          heroes: merged.baseHeroes || merged.enemies || merged.heroes,
+          notes: merged.note || merged.notes || "",
+        });
+      });
+    for (const t of oldTowers.filter((t) =>
+      seeds.towers.some((s) => s.id === t.id),
+    )) {
+      if (
+        Object.keys(raw.floorOverrides || {}).some((k) =>
+          k.startsWith(t.id + ":"),
+        ) ||
+        (raw.extraFloors?.[t.id] || []).length
+      )
+        out.routes.push({
+          id: uid(),
+          towerId: t.id,
+          name: "Локальні зміни зі старої версії",
+          floors: floorsFor(t),
+          updatedAt: new Date().toISOString(),
+        });
+    }
+    for (const t of raw.customTowers) {
+      out.customTowers.push({
+        id: t.id,
+        name: t.name,
+        difficulty: t.difficulty || "",
+      });
+      out.routes.push({
+        id: uid(),
+        towerId: t.id,
+        name: "Варіант зі старої версії",
+        floors: floorsFor(t),
+        updatedAt: new Date().toISOString(),
+      });
+    }
+    for (const v of raw.variants) {
+      const t = oldTowers.find((t) => t.id === v.towerId);
+      if (!t) throw Error("Вежу зі старого запису не знайдено.");
+      const floors = floorsFor(t);
+      const index = floors.findIndex((f) => f.id === v.floorId);
+      if (index < 0) throw Error("Кімната зі старого запису не знайдено.");
+      floors[index] = cleanFloor({
+        ...floors[index],
+        heroes: v.heroes,
+        packName: v.name,
+        notes: v.notes || "",
+        power: v.power,
+        result: v.result,
+      });
+      out.routes.push({
+        id: uid(),
+        towerId: t.id,
+        name: "Перенесено: " + String(v.name).slice(0, 85),
+        floors,
+        updatedAt: new Date().toISOString(),
+      });
+    }
+    return cleanLocal(MsfTower.migrateV2(out, seeds));
+  }
+  function exportData(selected = false) {
+    let data = local;
+    if (selected) {
+      const tower = currentTower(),
+        block = currentBlock(),
+        route = currentRoute(),
+        towerId = uid();
+      data = blank();
+      data.customTowers.push({
+        id: towerId,
+        name: tower.name + " · " + (tower.difficulty || "") + " · копія блоку",
+        difficulty: tower.difficulty || "",
+      });
+      data.customBlocks.push({
+        id: block.id,
+        towerId,
+        start: block.start,
+        size: block.size,
+        revision: 1,
+      });
+      data.routes.push({
+        ...clone(route),
+        id: uid(),
+        towerId,
+        blockId: block.id,
+        basedOn: { id: route.id, revision: route.revision || 1 },
+      });
+      data = cleanLocal(data);
+    }
+    const payload = {
+      format: "msf-tower-planner",
+      version: 3,
+      scope: selected ? "selected-block-variant" : "backup",
+      exportedAt: new Date().toISOString(),
+      data,
+    };
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      }),
+    );
+    const a = document.createElement("a");
+    a.href = url;
+    a.download =
+      "msf-" +
+      (selected ? "variant" : "towers") +
+      "-" +
+      new Date().toISOString().slice(0, 10) +
+      ".json";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notify(
+      selected
+        ? "Експортовано лише обраний варіант блоку."
+        : "Експортовано резервну копію всіх твоїх веж, блоків і варіантів.",
+    );
+  }
+  async function importData(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 2_000_000)
+        throw Error("Файл завеликий. Максимум — 2 МБ.");
+      const payload = JSON.parse(await file.text());
+      if (
+        payload.format !== "msf-tower-planner" ||
+        ![1, 2, 3].includes(payload.version)
+      )
+        throw Error("Потрібен JSON із цієї сторінки.");
+      const incoming =
+          payload.version === 1
+            ? migrateOld(payload.data)
+            : cleanLocal(
+                payload.version === 2
+                  ? MsfTower.migrateV2(payload.data, seeds)
+                  : payload.data,
+              ),
+        merged = clone(local);
+      for (const t of incoming.customTowers)
+        if (!merged.customTowers.some((x) => x.id === t.id))
+          merged.customTowers.push(t);
+      for (const b of incoming.customBlocks)
+        if (
+          !merged.customBlocks.some(
+            (x) => x.towerId === b.towerId && x.id === b.id,
+          )
+        )
+          merged.customBlocks.push(b);
+      let added = 0;
+      for (const r of incoming.routes)
+        if (!merged.routes.some((x) => x.id === r.id)) {
+          merged.routes.push(r);
+          added++;
+        }
+      local = cleanLocal(merged);
+      save();
+      render();
+      notify(
+        `Додано варіантів блоків: ${added}. Наявні варіанти не перезаписані.`,
+      );
+    } catch (error) {
+      notify("Не вдалося імпортувати: " + error.message, true);
+    } finally {
+      e.target.value = "";
+    }
+  }
+  function bind() {
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-close]");
+      if (b) $(b.dataset.close).close();
+    });
+    $("tower-select").addEventListener("change", (e) => {
+      activeTower = e.target.value;
+      activateBlock(
+        local.selectedBlocks[activeTower] || blocksFor(activeTower)[0].id,
+      );
+    });
+    $("block-select").addEventListener("change", (e) =>
+      activateBlock(e.target.value),
+    );
+    $("new-block").addEventListener("click", () => {
+      $("block-size").value = "5";
+      $("block-dialog").showModal();
+    });
+    $("block-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const size = Number($("block-size").value);
+      if (!Number.isInteger(size) || size < 1 || size > 6) return;
+      const bs = blocksFor(activeTower),
+        start = Math.max(...bs.map((b) => b.start + b.size)),
+        block = { id: uid(), towerId: activeTower, start, size, revision: 1 };
+      if (start + size - 1 > 999) return;
+      local.customBlocks.push(block);
+      const route = {
+        id: uid(),
+        towerId: activeTower,
+        blockId: block.id,
+        name: "Мій варіант 1",
+        floors: Array.from({ length: size }, (_, i) => emptyFloor(start + i)),
+        updatedAt: new Date().toISOString(),
+      };
+      local.routes.push(route);
+      $("block-dialog").close();
+      activateBlock(block.id);
+    });
+    $("route-list").addEventListener("change", (e) => {
+      if (e.target.name === "route") selectRoute(e.target.value);
+    });
+    $("floor-list").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-floor]");
+      if (b) {
+        activeFloor = b.dataset.floor;
+        render();
+      }
+    });
+    $("clone-route").addEventListener("click", () => routeDialog("clone"));
+    $("route-actions").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-route-action]");
+      if (!b || currentRoute().shared) return;
+      if (b.dataset.routeAction === "rename") routeDialog("rename");
+      else if (
+        b.dataset.routeAction === "delete" &&
+        routesFor(activeTower).length > 1
+      )
+        $("delete-dialog").showModal();
+    });
+    $("route-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("route-name").value.trim();
+      if (!name) return;
+      if (routeDialogMode === "rename") {
+        const r = local.routes.find((r) => r.id === activeRoute);
+        r.name = name;
+        r.updatedAt = new Date().toISOString();
+      } else {
+        const source = currentRoute(),
+          r = {
+            id: uid(),
+            towerId: activeTower,
+            blockId: activeBlock,
+            basedOn: { id: source.id, revision: source.revision || 1 },
+            name,
+            ...(source.needsReview ? { needsReview: true } : {}),
+            floors: source.floors.map((f) => ({
+              ...clone(f),
+              result: "untested",
+            })),
+            updatedAt: new Date().toISOString(),
+          };
+        local.routes.push(r);
+        activeRoute = r.id;
+        local.selectedRoutes[selectionKey()] = r.id;
+      }
+      save();
+      $("route-dialog").close();
+      render();
+      notify(
+        persistent
+          ? "Варіант блоку збережено в цьому браузері."
+          : "Маршрут створено. Зроби експорт для збереження.",
+        !persistent,
+      );
+    });
+    $("floor-content").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-action]");
+      if (!b || b.disabled) return;
+      const action = b.dataset.action;
+      if (action === "clone-route") routeDialog("clone");
+      else if (action === "edit-pack") {
+        if (
+          b.dataset.packFloor &&
+          currentRoute()?.floors.some((f) => f.id === b.dataset.packFloor)
+        )
+          activeFloor = b.dataset.packFloor;
+        openEditor();
+      } else {
+        const fs = [...currentRoute()?.floors].sort(
+            (a, b) => a.number - b.number,
+          ),
+          i = fs.findIndex((f) => f.id === activeFloor),
+          next =
+            action === "prev-floor"
+              ? fs[i - 1]
+              : action === "next-floor"
+                ? fs[i + 1]
+                : null;
+        if (next) {
+          activeFloor = next.id;
+          render();
+        }
+      }
+    });
+    $("editor-slots").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-slot]");
+      if (b) {
+        pickerSlot = Number(b.dataset.slot);
+        $("hero-search").value = "";
+        renderPicker();
+        $("hero-picker").showModal();
+        $("hero-search").focus();
+      }
+    });
+    $("hero-search").addEventListener("input", renderPicker);
+    $("hero-grid").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-hero]");
+      if (b && !b.disabled) chooseHero(b.dataset.hero);
+    });
+    $("empty-slot").addEventListener("click", () => chooseHero(null));
+    $("preset").addEventListener("change", (e) => {
+      const p = catalogue.presets.find((p) => p.id === e.target.value);
+      if (!p) return;
+      draft.heroes = [...p.heroes];
+      if (
+        !$("pack-title").value.trim() ||
+        $("pack-title").value === draft.packName
+      )
+        $("pack-title").value = p.name;
+      $("pack-power").value = "";
+      $("pack-result").value = "untested";
+      renderSlots();
+    });
+    $("editor-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      try {
+        const route = local.routes.find((r) => r.id === activeRoute);
+        if (!route) throw Error("Редагувати можна лише свій маршрут.");
+        const packName = $("pack-title").value.trim();
+        if (!packName) throw Error("Вкажи назву паку.");
+        const updated = cleanFloor({
+          ...draft,
+          packName,
+          power: power($("pack-power").value),
+          result: $("pack-result").value,
+          notes: $("pack-notes").value.trim(),
+        });
+        if (!updated.heroes.some(Boolean))
+          throw Error("Обери хоча б одного героя.");
+        const i = route.floors.findIndex((f) => f.id === activeFloor);
+        const candidate = {
+          ...route,
+          floors: route.floors.map((f, n) => (n === i ? updated : f)),
+        };
+        MsfTower.validateRoute(
+          candidate,
+          currentBlock(),
+          new Set(heroes.map((h) => h.id)),
+        );
+        route.floors[i] = updated;
+        delete route.needsReview;
+        route.updatedAt = new Date().toISOString();
+        save();
+        $("editor").close();
+        render();
+        notify(
+          persistent
+            ? "Пак збережено у твоєму маршруті."
+            : "Зміни застосовано. Зроби експорт.",
+          !persistent,
+        );
+      } catch (error) {
+        $("editor-error").textContent = error.message;
+      }
+    });
+    $("confirm-delete").addEventListener("click", () => {
+      if (currentRoute().shared || routesFor(activeTower).length < 2) return;
+      local.routes = local.routes.filter((r) => r.id !== activeRoute);
+      activeRoute = routesFor(activeTower)[0].id;
+      local.selectedRoutes[selectionKey()] = activeRoute;
+      save();
+      $("delete-dialog").close();
+      render();
+      notify("Локальний маршрут прибрано.");
+    });
+    $("new-tower").addEventListener("click", () => {
+      $("new-tower-form").reset();
+      $("new-tower-dialog").showModal();
+    });
+    $("new-tower-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("new-name").value.trim(),
+        count = Number($("new-floors").value);
+      if (!name || !Number.isInteger(count) || count < 1 || count > 6) return;
+      const t = {
+          id: uid(),
+          name,
+          difficulty: $("new-difficulty").value.trim(),
+        },
+        block = {
+          id: "block-1",
+          towerId: t.id,
+          start: 1,
+          size: count,
+          revision: 1,
+        },
+        r = {
+          id: uid(),
+          towerId: t.id,
+          blockId: block.id,
+          name: "Мій варіант 1",
+          floors: Array.from({ length: count }, (_, i) => emptyFloor(i + 1)),
+          updatedAt: new Date().toISOString(),
+        };
+      local.customTowers.push(t);
+      local.customBlocks.push(block);
+      local.routes.push(r);
+      activeTower = t.id;
+      $("new-tower-dialog").close();
+      activateBlock(block.id);
+    });
+    $("export").addEventListener("click", () => exportData());
+    $("export-route").addEventListener("click", () => exportData(true));
+    $("import").addEventListener("change", importData);
+    document.addEventListener(
+      "error",
+      (e) => {
+        if (e.target instanceof HTMLImageElement) {
+          const img = e.target,
+            span = document.createElement("span");
+          span.className = "empty-portrait initials";
+          span.textContent = img.alt;
+          span.title = "Портрет не завантажився";
+          img.replaceWith(span);
+        }
+      },
+      true,
+    );
+  }
+  function emptyFloor(number) {
+    return {
+      id: "floor-" + number,
+      number,
+      heroes: [null, null, null, null, null],
+      power: null,
+      packName: "",
+      notes: "",
+      result: "untested",
+    };
+  }
+  async function init() {
+    try {
+      const base = new URL("../", document.baseURI);
+      $("mode-nav").innerHTML = MsfNavigation.render(
+        await MsfNavigation.load(base),
+        "towers",
+        base,
+      );
+      const responses = await Promise.all(
+        [
+          "../data/heroes.json",
+          "../data/teams.json",
+          "../data/towers/towers.json",
+        ].map((path) => fetch(path, { cache: "no-cache" })),
+      );
+      if (responses.some((r) => !r.ok))
+        throw Error("Не вдалося отримати дані сайту.");
+      const [heroData, teamData, towerData] = await Promise.all(
+        responses.map((r) => r.json()),
+      );
+      catalogue = {
+        heroes: heroData.heroes.map((h) => ({
+          ...h,
+          image: h.image
+            ? new URL(h.image, new URL("../", document.baseURI)).href
+            : null,
+        })),
+        presets: teamData.presets,
+      };
+      seeds = towerData;
+      heroes = catalogue.heroes
+        .map((h) => ({
+          ...h,
+          search: norm([h.name, h.uk, ...(h.aliases || [])].join(" ")),
+        }))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      byId = Object.fromEntries(heroes.map((h) => [h.id, h]));
+      try {
+        const raw = localStorage.getItem(KEY),
+          v2 = raw ? null : localStorage.getItem(V2_KEY),
+          old = raw || v2 ? null : localStorage.getItem(OLD_KEY);
+        if (raw) {
+          try {
+            local = cleanLocal(JSON.parse(raw));
+          } catch (error) {
+            recoveryRaw = raw;
+            throw error;
+          }
+        } else if (v2) {
+          local = cleanLocal(MsfTower.migrateV2(JSON.parse(v2), seeds));
+          save();
+          notify(
+            "Збережені варіанти перенесено в блоки. Початкові дані залишено для відновлення.",
+          );
+        } else if (old) {
+          local = migrateOld(JSON.parse(old));
+          save();
+          notify(
+            "Па́ки зі старої версії перенесено в окремі повні маршрути. Початковий запис збережено.",
+          );
+        }
+      } catch (error) {
+        notify(
+          "Попередні локальні дані не завантажені: " +
+            error.message +
+            " Початковий запис збережено.",
+          true,
+        );
+      }
+      const hash = location.hash
+        .slice(1)
+        .split("/")
+        .map((x) => {
+          try {
+            return decodeURIComponent(x);
+          } catch {
+            return "";
+          }
+        });
+      activeTower = towers().some((t) => t.id === hash[0])
+        ? hash[0]
+        : seeds.towers[0].id;
+      const blocks = blocksFor(activeTower);
+      activeBlock = blocks.some((b) => b.id === hash[1])
+        ? hash[1]
+        : local.selectedBlocks[activeTower] || blocks[0].id;
+      const available = routesFor(activeTower);
+      const rid = blocks.some((b) => b.id === hash[1]) ? hash[2] : hash[1];
+      activeRoute = available.some((r) => r.id === rid)
+        ? rid
+        : local.selectedRoutes[selectionKey()] || available[0]?.id;
+      activeFloor = blocks.some((b) => b.id === hash[1]) ? hash[3] : hash[2];
 
+      $("preset").innerHTML =
+        '<option value="">Обрати команду…</option>' +
+        catalogue.presets
+          .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}</option>`)
+          .join("");
+      for (const id of [
+        "tower-select",
+        "new-tower",
+        "clone-route",
+        "export",
+        "import",
+      ])
+        $(id).disabled = false;
+      bind();
+      render();
+    } catch (error) {
+      $("floor-content").textContent =
+        "Не вдалося завантажити сторінку: " + error.message;
+    }
+  }
+  init();
+})();

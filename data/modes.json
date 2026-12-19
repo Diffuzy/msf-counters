@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "modes": [
+    {
+      "id": "war",
+      "name": "Війна",
+      "href": "./",
+      "data": "data/war/counters.json"
+    },
+    {
+      "id": "towers",
+      "name": "Вежі",
+      "href": "towers/",
+      "data": "data/towers/towers.json"
+    }
+  ]
+}

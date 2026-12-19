@@ -1,0 +1,2072 @@
+{
+  "version": 1,
+  "heroes": [
+    {
+      "id": "beta-ray-bill",
+      "name": "Beta Ray Bill",
+      "uk": "Бета Рей Білл",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/beta-ray-bill.png",
+      "aliases": []
+    },
+    {
+      "id": "black-bolt",
+      "name": "Black Bolt",
+      "uk": "Чорний Грім",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/black-bolt.png",
+      "aliases": []
+    },
+    {
+      "id": "blob",
+      "name": "Blob",
+      "uk": "Блоб",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/blob.png",
+      "aliases": []
+    },
+    {
+      "id": "cable",
+      "name": "Cable",
+      "uk": "Кейбл",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/cable.png",
+      "aliases": []
+    },
+    {
+      "id": "captain-america",
+      "name": "Captain America",
+      "uk": "Капітан Америка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/captain-america.png",
+      "aliases": []
+    },
+    {
+      "id": "captain-britain",
+      "name": "Captain Britain",
+      "uk": "Капітан Британія",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/captain-britain.png",
+      "aliases": []
+    },
+    {
+      "id": "daimon-hellstrom",
+      "name": "Daimon Hellstrom",
+      "uk": "Деймон Геллстром",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/daimon-hellstrom.png",
+      "aliases": []
+    },
+    {
+      "id": "darkstar",
+      "name": "Darkstar",
+      "uk": "Темна Зірка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/darkstar.png",
+      "aliases": []
+    },
+    {
+      "id": "deadpool",
+      "name": "Deadpool",
+      "uk": "Дедпул",
+      "aliases": [
+        "дедпул"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/deadpool.png"
+    },
+    {
+      "id": "ebony-maw",
+      "name": "Ebony Maw",
+      "uk": "Ебоні Мо",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ebony-maw.png",
+      "aliases": []
+    },
+    {
+      "id": "elsa-bloodstone",
+      "name": "Elsa Bloodstone",
+      "uk": "Ельза Бладстоун",
+      "aliases": [
+        "ельза",
+        "елза",
+        "ельзи блудстоне",
+        "ельза блудстоне",
+        "ельза блудстоун",
+        "Elza"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/elsa-bloodstone.png"
+    },
+    {
+      "id": "emma-frost",
+      "name": "Emma Frost",
+      "uk": "Емма Фрост",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/emma-frost.png",
+      "aliases": []
+    },
+    {
+      "id": "executioner",
+      "name": "Executioner",
+      "uk": "Кат",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/executioner.png",
+      "aliases": []
+    },
+    {
+      "id": "franklin-richards",
+      "name": "Franklin Richards",
+      "uk": "Франклін Річардс",
+      "aliases": [
+        "франклін"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/franklin-richards.png"
+    },
+    {
+      "id": "gilgamesh",
+      "name": "Gilgamesh",
+      "uk": "Гільгамеш",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/gilgamesh.png",
+      "aliases": []
+    },
+    {
+      "id": "green-goblin-classic",
+      "name": "Green Goblin (Classic)",
+      "uk": "Зелений Гоблін (Класичний)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/green-goblin-classic.png",
+      "aliases": []
+    },
+    {
+      "id": "gwenpool",
+      "name": "Gwenpool",
+      "uk": "Ґвенпул",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/gwenpool.png",
+      "aliases": []
+    },
+    {
+      "id": "hank-pym",
+      "name": "Hank Pym",
+      "uk": "Генк Пім",
+      "aliases": [
+        "антмен ілюмінаті",
+        "антмен",
+        "антмен illuminati"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hank-pym.png"
+    },
+    {
+      "id": "hellcat",
+      "name": "Hellcat",
+      "uk": "Пекельна Кішка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hellcat.png",
+      "aliases": []
+    },
+    {
+      "id": "high-evolutionary",
+      "name": "High Evolutionary",
+      "uk": "Вищий Еволюціонер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/high-evolutionary.png",
+      "aliases": []
+    },
+    {
+      "id": "hobgoblin",
+      "name": "Hobgoblin",
+      "uk": "Гобґоблін",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hobgoblin.png",
+      "aliases": []
+    },
+    {
+      "id": "human-torch",
+      "name": "Human Torch",
+      "uk": "Людина-Смолоскип",
+      "aliases": [
+        "факел"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/human-torch.png"
+    },
+    {
+      "id": "ikaris",
+      "name": "Ikaris",
+      "uk": "Ікаріс",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ikaris.png",
+      "aliases": []
+    },
+    {
+      "id": "invisible-woman-mcu",
+      "name": "Invisible Woman (MCU)",
+      "uk": "Невидима Жінка (MCU)",
+      "aliases": [
+        "неведимка",
+        "невидимка",
+        "невидимка КВМ"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/invisible-woman-mcu.png"
+    },
+    {
+      "id": "iron-fist-wwii",
+      "name": "Iron Fist (WWII)",
+      "uk": "Залізний Кулак (Друга світова)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/iron-fist-wwii.png",
+      "aliases": []
+    },
+    {
+      "id": "jeff-the-land-shark",
+      "name": "Jeff the Land Shark",
+      "uk": "Джефф — сухопутна акула",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/jeff-the-land-shark.png",
+      "aliases": []
+    },
+    {
+      "id": "kang",
+      "name": "Kang",
+      "uk": "Канг",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/kang.png",
+      "aliases": []
+    },
+    {
+      "id": "kingo",
+      "name": "Kingo",
+      "uk": "Кінґо",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/kingo.png",
+      "aliases": []
+    },
+    {
+      "id": "knull",
+      "name": "Knull",
+      "uk": "Кналл",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/knull.png",
+      "aliases": []
+    },
+    {
+      "id": "lady-bullseye",
+      "name": "Lady Bullseye",
+      "uk": "Леді Мішень",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/lady-bullseye.png",
+      "aliases": []
+    },
+    {
+      "id": "living-mummy",
+      "name": "Living Mummy",
+      "uk": "Жива Мумія",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/living-mummy.png",
+      "aliases": []
+    },
+    {
+      "id": "malekith",
+      "name": "Malekith",
+      "uk": "Малекіт",
+      "aliases": [
+        "малекіт"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/malekith.png"
+    },
+    {
+      "id": "mighty-thor",
+      "name": "Mighty Thor",
+      "uk": "Могутня Тор",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/mighty-thor.png",
+      "aliases": []
+    },
+    {
+      "id": "minn-erva",
+      "name": "Minn-Erva",
+      "uk": "Мінн-Ерва",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/minn-erva.png",
+      "aliases": []
+    },
+    {
+      "id": "oath",
+      "name": "Oath",
+      "uk": "Клятва",
+      "aliases": [
+        "dath"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/oath.png"
+    },
+    {
+      "id": "odin",
+      "name": "Odin",
+      "uk": "Одін",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/odin.png",
+      "aliases": []
+    },
+    {
+      "id": "old-man-logan",
+      "name": "Old Man Logan",
+      "uk": "Старий Лоґан",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/old-man-logan.png",
+      "aliases": []
+    },
+    {
+      "id": "omega-red",
+      "name": "Omega Red",
+      "uk": "Омега Ред",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/omega-red.png",
+      "aliases": []
+    },
+    {
+      "id": "professor-xavier",
+      "name": "Professor Xavier",
+      "uk": "Професор Ксав’єр",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/professor-xavier.png",
+      "aliases": []
+    },
+    {
+      "id": "quasar",
+      "name": "Quasar",
+      "uk": "Квазар",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/quasar.png",
+      "aliases": []
+    },
+    {
+      "id": "quicksilver-symbiote",
+      "name": "Quicksilver (Symbiote)",
+      "uk": "Ртуть (Симбіот)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/quicksilver-symbiote.png",
+      "aliases": []
+    },
+    {
+      "id": "red-guardian",
+      "name": "Red Guardian",
+      "uk": "Червоний Вартовий",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/red-guardian.png",
+      "aliases": []
+    },
+    {
+      "id": "riot",
+      "name": "Riot",
+      "uk": "Райот",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/riot.png",
+      "aliases": []
+    },
+    {
+      "id": "ronan-the-accuser",
+      "name": "Ronan the Accuser",
+      "uk": "Ронан Обвинувач",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ronan-the-accuser.png",
+      "aliases": []
+    },
+    {
+      "id": "sabretooth-breaker",
+      "name": "Sabretooth (Breaker)",
+      "uk": "Шаблезуб (Брейкер)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sabretooth-breaker.png",
+      "aliases": []
+    },
+    {
+      "id": "scorpion",
+      "name": "Scorpion",
+      "uk": "Скорпіон",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/scorpion.png",
+      "aliases": []
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "uk": "Вартовий",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sentry.png",
+      "aliases": [
+        "сентрі",
+        "часовий",
+        "sentry timeless"
+      ]
+    },
+    {
+      "id": "sersi",
+      "name": "Sersi",
+      "uk": "Серсі",
+      "aliases": [
+        "serci"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sersi.png"
+    },
+    {
+      "id": "she-hulk",
+      "name": "She-Hulk",
+      "uk": "Жінка-Галк",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/she-hulk.png",
+      "aliases": []
+    },
+    {
+      "id": "silver-samurai",
+      "name": "Silver Samurai",
+      "uk": "Срібний Самурай",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/silver-samurai.png",
+      "aliases": []
+    },
+    {
+      "id": "silver-surfer-breaker",
+      "name": "Silver Surfer (Breaker)",
+      "uk": "Срібний Серфер (Брейкер)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/silver-surfer-breaker.png",
+      "aliases": []
+    },
+    {
+      "id": "squirrel-girl",
+      "name": "Squirrel Girl",
+      "uk": "Дівчина-Білка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/squirrel-girl.png",
+      "aliases": []
+    },
+    {
+      "id": "steel-serpent",
+      "name": "Steel Serpent",
+      "uk": "Сталевий Змій",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/steel-serpent.png",
+      "aliases": []
+    },
+    {
+      "id": "storm-mighty",
+      "name": "Storm (Mighty)",
+      "uk": "Шторм (Могутня)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/storm-mighty.png",
+      "aliases": [
+        "шторм мігті",
+        "шторм майті"
+      ]
+    },
+    {
+      "id": "strange-heartless",
+      "name": "Strange (Heartless)",
+      "uk": "Стрендж (Безсердечний)",
+      "aliases": [
+        "доктора стренджа",
+        "доктор стрендж безсердечний"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/strange-heartless.png"
+    },
+    {
+      "id": "stryfe",
+      "name": "Stryfe",
+      "uk": "Страйф",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/stryfe.png",
+      "aliases": []
+    },
+    {
+      "id": "superior-spider-man",
+      "name": "Superior Spider-Man",
+      "uk": "Досконала Людина-Павук",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/superior-spider-man.png",
+      "aliases": []
+    },
+    {
+      "id": "sword-master",
+      "name": "Sword Master",
+      "uk": "Майстер Меча",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sword-master.png",
+      "aliases": []
+    },
+    {
+      "id": "sylvie",
+      "name": "Sylvie",
+      "uk": "Сільві",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sylvie.png",
+      "aliases": []
+    },
+    {
+      "id": "thanos",
+      "name": "Thanos",
+      "uk": "Танос",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/thanos.png",
+      "aliases": []
+    },
+    {
+      "id": "thena",
+      "name": "Thena",
+      "uk": "Тена",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/thena.png",
+      "aliases": []
+    },
+    {
+      "id": "thor",
+      "name": "Thor",
+      "uk": "Тор",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/thor.png",
+      "aliases": []
+    },
+    {
+      "id": "toad",
+      "name": "Toad",
+      "uk": "Жаба",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/toad.png",
+      "aliases": []
+    },
+    {
+      "id": "toxin",
+      "name": "Toxin",
+      "uk": "Токсин",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/toxin.png",
+      "aliases": []
+    },
+    {
+      "id": "ursa-major",
+      "name": "Ursa Major",
+      "uk": "Велика Ведмедиця",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ursa-major.png",
+      "aliases": []
+    },
+    {
+      "id": "valkyrie",
+      "name": "Valkyrie",
+      "uk": "Валькірія",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/valkyrie.png",
+      "aliases": []
+    },
+    {
+      "id": "venom",
+      "name": "Venom",
+      "uk": "Веном",
+      "aliases": [
+        "веном",
+        "venom"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/venom.png"
+    },
+    {
+      "id": "vulture",
+      "name": "Vulture",
+      "uk": "Стерв’ятник",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/vulture.png",
+      "aliases": []
+    },
+    {
+      "id": "yelena-belova",
+      "name": "Yelena Belova",
+      "uk": "Єлена Бєлова",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/yelena-belova.png",
+      "aliases": []
+    },
+    {
+      "id": "iron-fist",
+      "name": "Iron Fist",
+      "uk": "Залізний Кулак",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/iron-fist.png",
+      "aliases": []
+    },
+    {
+      "id": "black-panther-shuri",
+      "name": "Black Panther (Shuri)",
+      "uk": "Чорна Пантера (Шурі)",
+      "aliases": [
+        "шурі"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/black-panther-shuri.png"
+    },
+    {
+      "id": "whiplash",
+      "name": "Whiplash",
+      "uk": "Батіг",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/whiplash.png",
+      "aliases": []
+    },
+    {
+      "id": "iron-monger",
+      "name": "Iron Monger",
+      "uk": "Залізний Торговець",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/iron-monger.png",
+      "aliases": []
+    },
+    {
+      "id": "ulysses-klaue",
+      "name": "Ulysses Klaue",
+      "uk": "Улісс Кло",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ulysses-klaue.png",
+      "aliases": []
+    },
+    {
+      "id": "yellowjacket",
+      "name": "Yellowjacket",
+      "uk": "Жовтий Шершень",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/yellowjacket.png",
+      "aliases": []
+    },
+    {
+      "id": "crossbones",
+      "name": "Crossbones",
+      "uk": "Кроссбоунз",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/crossbones.png",
+      "aliases": [
+        "кросбоун",
+        "кросбоунс"
+      ]
+    },
+    {
+      "id": "hela",
+      "name": "Hela",
+      "uk": "Гела",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hela.png",
+      "aliases": []
+    },
+    {
+      "id": "scarlet-witch-zombie",
+      "name": "Scarlet Witch (Zombie)",
+      "uk": "Багряна Відьма (Зомбі)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/scarlet-witch-zombie.png",
+      "aliases": []
+    },
+    {
+      "id": "kestrel-zombie",
+      "name": "Kestrel (Zombie)",
+      "uk": "Кестрел (Зомбі)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/kestrel-zombie.png",
+      "aliases": []
+    },
+    {
+      "id": "iron-man-zombie",
+      "name": "Iron Man (Zombie)",
+      "uk": "Залізна Людина (Зомбі)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/iron-man-zombie.png",
+      "aliases": []
+    },
+    {
+      "id": "juggernaut-zombie",
+      "name": "Juggernaut (Zombie)",
+      "uk": "Джаггернаут (Зомбі)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/juggernaut-zombie.png",
+      "aliases": []
+    },
+    {
+      "id": "the-thing",
+      "name": "The Thing",
+      "uk": "Істота",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/the-thing.png",
+      "aliases": []
+    },
+    {
+      "id": "mister-fantastic-mcu",
+      "name": "Mister Fantastic (MCU)",
+      "uk": "Містер Фантастик (MCU)",
+      "aliases": [
+        "містер фантастика",
+        "містер фантастик КВМ"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/mister-fantastic-mcu.png"
+    },
+    {
+      "id": "peggy-carter",
+      "name": "Peggy Carter",
+      "uk": "Пеґґі Картер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/peggy-carter.png",
+      "aliases": []
+    },
+    {
+      "id": "patriot",
+      "name": "Patriot",
+      "uk": "Патріот",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/patriot.png",
+      "aliases": []
+    },
+    {
+      "id": "falcon-joaquin",
+      "name": "Falcon (Joaquin)",
+      "uk": "Сокіл (Хоакін)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/falcon-joaquin.png",
+      "aliases": []
+    },
+    {
+      "id": "war-machine",
+      "name": "War Machine",
+      "uk": "Бойова Машина",
+      "aliases": [
+        "вормашину",
+        "вормашина"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/war-machine.png"
+    },
+    {
+      "id": "captain-america-sam",
+      "name": "Captain America (Sam)",
+      "uk": "Капітан Америка (Сем)",
+      "aliases": [
+        "капітана америку сєм",
+        "капітан америка сем",
+        "сем"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/captain-america-sam.png"
+    },
+    {
+      "id": "ms-marvel-classic",
+      "name": "Ms. Marvel (Classic)",
+      "uk": "Міс Марвел (Класична)",
+      "aliases": [
+        "мис марвел",
+        "міс марвел"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ms-marvel-classic.png"
+    },
+    {
+      "id": "wasp",
+      "name": "Wasp",
+      "uk": "Оса",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/wasp.png",
+      "aliases": []
+    },
+    {
+      "id": "kahhori",
+      "name": "Kahhori",
+      "uk": "Каггорі",
+      "aliases": [
+        "кахорі"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/kahhori.png"
+    },
+    {
+      "id": "medusa",
+      "name": "Medusa",
+      "uk": "Медуза",
+      "aliases": [
+        "медуза"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/medusa.png"
+    },
+    {
+      "id": "ironheart",
+      "name": "Ironheart",
+      "uk": "Залізне Серце",
+      "aliases": [
+        "залізне серце"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ironheart.png"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "uk": "Вартовий Канади",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/guardian.png",
+      "aliases": []
+    },
+    {
+      "id": "iron-patriot",
+      "name": "Iron Patriot",
+      "uk": "Залізний Патріот",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/iron-patriot.png",
+      "aliases": []
+    },
+    {
+      "id": "blastaar",
+      "name": "Blastaar",
+      "uk": "Бластаар",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/blastaar.png",
+      "aliases": []
+    },
+    {
+      "id": "thunderstrike",
+      "name": "Thunderstrike",
+      "uk": "Удар Грому",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/thunderstrike.png",
+      "aliases": []
+    },
+    {
+      "id": "mister-fantastic",
+      "name": "Mister Fantastic",
+      "uk": "Містер Фантастик",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/mister-fantastic.png",
+      "aliases": []
+    },
+    {
+      "id": "pandapool",
+      "name": "Pandapool",
+      "uk": "Пандапул",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/pandapool.png",
+      "aliases": []
+    },
+    {
+      "id": "deathpool",
+      "name": "Deathpool",
+      "uk": "Смертепул",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/deathpool.png",
+      "aliases": []
+    },
+    {
+      "id": "daken",
+      "name": "Daken",
+      "uk": "Дакен",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/daken.png",
+      "aliases": []
+    },
+    {
+      "id": "captain-carter",
+      "name": "Captain Carter",
+      "uk": "Капітан Картер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/captain-carter.png",
+      "aliases": []
+    },
+    {
+      "id": "cosmic-ghost-rider",
+      "name": "Cosmic Ghost Rider",
+      "uk": "Космічний Примарний Вершник",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/cosmic-ghost-rider.png",
+      "aliases": []
+    },
+    {
+      "id": "starbrand",
+      "name": "Starbrand",
+      "uk": "Зоряне Тавро",
+      "aliases": [
+        "starbrand"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/starbrand.png"
+    },
+    {
+      "id": "black-knight",
+      "name": "Black Knight",
+      "uk": "Чорний Лицар",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/black-knight.png",
+      "aliases": []
+    },
+    {
+      "id": "doctor-strange",
+      "name": "Doctor Strange",
+      "uk": "Доктор Стрендж",
+      "aliases": [
+        "доктор стрендж"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/doctor-strange.png"
+    },
+    {
+      "id": "shadow-king",
+      "name": "Shadow King",
+      "uk": "Король Тіней",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/shadow-king.png",
+      "aliases": []
+    },
+    {
+      "id": "moondragon",
+      "name": "Moondragon",
+      "uk": "Місячна Дракониця",
+      "aliases": [
+        "лисого дракона",
+        "лисий дракон",
+        "муун драгон",
+        "мундрагон"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/moondragon.png"
+    },
+    {
+      "id": "ancient-one",
+      "name": "Ancient One",
+      "uk": "Прадавня",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ancient-one.png",
+      "aliases": []
+    },
+    {
+      "id": "emma-frost-x-men",
+      "name": "Emma Frost (X-Men)",
+      "uk": "Емма Фрост (Люди Ікс)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/emma-frost-x-men.png",
+      "aliases": []
+    },
+    {
+      "id": "sauron",
+      "name": "Sauron",
+      "uk": "Саурон",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sauron.png",
+      "aliases": []
+    },
+    {
+      "id": "cyclops-mighty",
+      "name": "Cyclops (Mighty)",
+      "uk": "Циклоп (Могутній)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/cyclops-mighty.png",
+      "aliases": []
+    },
+    {
+      "id": "ka-zar",
+      "name": "Ka-Zar",
+      "uk": "Ка-Зар",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ka-zar.png",
+      "aliases": []
+    },
+    {
+      "id": "x-23",
+      "name": "X-23",
+      "uk": "Ікс-23",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/x-23.png",
+      "aliases": []
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "uk": "Роуґ",
+      "aliases": [
+        "роуг"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/rogue.png"
+    },
+    {
+      "id": "tigra",
+      "name": "Tigra",
+      "uk": "Тіґра",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/tigra.png",
+      "aliases": []
+    },
+    {
+      "id": "wasp-janet",
+      "name": "Wasp (Janet)",
+      "uk": "Оса (Джанет)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/wasp-janet.png",
+      "aliases": []
+    },
+    {
+      "id": "mockingbird",
+      "name": "Mockingbird",
+      "uk": "Пересмішниця",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/mockingbird.png",
+      "aliases": []
+    },
+    {
+      "id": "hawkeye",
+      "name": "Hawkeye",
+      "uk": "Соколине Око",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hawkeye.png",
+      "aliases": []
+    },
+    {
+      "id": "abomination",
+      "name": "Abomination",
+      "uk": "Гидота",
+      "aliases": [
+        "abomination"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/abomination.png"
+    },
+    {
+      "id": "agatha-harkness",
+      "name": "Agatha Harkness",
+      "uk": "Аґата Гаркнесс",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/agatha-harkness.png",
+      "aliases": []
+    },
+    {
+      "id": "agent-coulson",
+      "name": "Agent Coulson",
+      "uk": "Агент Колсон",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/agent-coulson.png",
+      "aliases": []
+    },
+    {
+      "id": "america-chavez",
+      "name": "America Chavez",
+      "uk": "Америка Чавес",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/america-chavez.png",
+      "aliases": []
+    },
+    {
+      "id": "angel",
+      "name": "Angel",
+      "uk": "Ангел",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/angel.png",
+      "aliases": []
+    },
+    {
+      "id": "annihilus",
+      "name": "Annihilus",
+      "uk": "Анігілус",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/annihilus.png",
+      "aliases": []
+    },
+    {
+      "id": "ant-man",
+      "name": "Ant-Man",
+      "uk": "Людина-Мураха",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ant-man.png",
+      "aliases": []
+    },
+    {
+      "id": "apocalypse",
+      "name": "Apocalypse",
+      "uk": "Апокаліпсис",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/apocalypse.png",
+      "aliases": []
+    },
+    {
+      "id": "ares",
+      "name": "Ares",
+      "uk": "Арес",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ares.png",
+      "aliases": []
+    },
+    {
+      "id": "azazel",
+      "name": "Azazel",
+      "uk": "Азазель",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/azazel.png",
+      "aliases": []
+    },
+    {
+      "id": "beast",
+      "name": "Beast",
+      "uk": "Звір",
+      "aliases": [
+        "біст"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/beast.png"
+    },
+    {
+      "id": "black-cat",
+      "name": "Black Cat",
+      "uk": "Чорна Кішка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/black-cat.png",
+      "aliases": []
+    },
+    {
+      "id": "black-widow",
+      "name": "Black Widow",
+      "uk": "Чорна Вдова",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/black-widow.png",
+      "aliases": []
+    },
+    {
+      "id": "blade",
+      "name": "Blade",
+      "uk": "Блейд",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/blade.png",
+      "aliases": []
+    },
+    {
+      "id": "blue-marvel",
+      "name": "Blue Marvel",
+      "uk": "Синє Диво",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/blue-marvel.png",
+      "aliases": []
+    },
+    {
+      "id": "brawn",
+      "name": "Brawn",
+      "uk": "Браун",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/brawn.png",
+      "aliases": []
+    },
+    {
+      "id": "bullseye",
+      "name": "Bullseye",
+      "uk": "Мішень",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/bullseye.png",
+      "aliases": []
+    },
+    {
+      "id": "cannonball",
+      "name": "Cannonball",
+      "uk": "Гарматне Ядро",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/cannonball.png",
+      "aliases": []
+    },
+    {
+      "id": "captain-marvel",
+      "name": "Captain Marvel",
+      "uk": "Капітан Марвел",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/captain-marvel.png",
+      "aliases": []
+    },
+    {
+      "id": "carnage",
+      "name": "Carnage",
+      "uk": "Карнаж",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/carnage.png",
+      "aliases": []
+    },
+    {
+      "id": "corvus-glaive",
+      "name": "Corvus Glaive",
+      "uk": "Корвус Ґлейв",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/corvus-glaive.png",
+      "aliases": []
+    },
+    {
+      "id": "cosmo",
+      "name": "Cosmo",
+      "uk": "Космо",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/cosmo.png",
+      "aliases": []
+    },
+    {
+      "id": "cull-obsidian",
+      "name": "Cull Obsidian",
+      "uk": "Кулл Обсидіан",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/cull-obsidian.png",
+      "aliases": []
+    },
+    {
+      "id": "cyclops",
+      "name": "Cyclops",
+      "uk": "Циклоп",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/cyclops.png",
+      "aliases": []
+    },
+    {
+      "id": "daredevil",
+      "name": "Daredevil",
+      "uk": "Шибайголова",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/daredevil.png",
+      "aliases": []
+    },
+    {
+      "id": "daredevil-modern",
+      "name": "Daredevil (Modern)",
+      "uk": "Шибайголова (Сучасний)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/daredevil-modern.png",
+      "aliases": []
+    },
+    {
+      "id": "doctor-doom",
+      "name": "Doctor Doom",
+      "uk": "Доктор Дум",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/doctor-doom.png",
+      "aliases": []
+    },
+    {
+      "id": "doctor-octopus",
+      "name": "Doctor Octopus",
+      "uk": "Доктор Восьминіг",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/doctor-octopus.png",
+      "aliases": []
+    },
+    {
+      "id": "domino",
+      "name": "Domino",
+      "uk": "Доміно",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/domino.png",
+      "aliases": []
+    },
+    {
+      "id": "dormammu",
+      "name": "Dormammu",
+      "uk": "Дормамму",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/dormammu.png",
+      "aliases": []
+    },
+    {
+      "id": "eclipse",
+      "name": "Eclipse",
+      "uk": "Екліпс",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/eclipse.png",
+      "aliases": []
+    },
+    {
+      "id": "electro",
+      "name": "Electro",
+      "uk": "Електро",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/electro.png",
+      "aliases": []
+    },
+    {
+      "id": "elektra",
+      "name": "Elektra",
+      "uk": "Електра",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/elektra.png",
+      "aliases": []
+    },
+    {
+      "id": "falcon",
+      "name": "Falcon",
+      "uk": "Сокіл",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/falcon.png",
+      "aliases": []
+    },
+    {
+      "id": "forge",
+      "name": "Forge",
+      "uk": "Коваль",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/forge.png",
+      "aliases": []
+    },
+    {
+      "id": "gambit",
+      "name": "Gambit",
+      "uk": "Ґамбіт",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/gambit.png",
+      "aliases": []
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "uk": "Привид",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ghost.png",
+      "aliases": []
+    },
+    {
+      "id": "ghost-rider-robbie",
+      "name": "Ghost Rider (Robbie)",
+      "uk": "Примарний Вершник (Роббі)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ghost-rider-robbie.png",
+      "aliases": []
+    },
+    {
+      "id": "ghost-spider",
+      "name": "Ghost-Spider",
+      "uk": "Павучиха-Привид",
+      "aliases": [
+        "gwen",
+        "гвен"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ghost-spider.png"
+    },
+    {
+      "id": "gladiator",
+      "name": "Gladiator",
+      "uk": "Гладіатор",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/gladiator.png",
+      "aliases": []
+    },
+    {
+      "id": "gorr",
+      "name": "Gorr",
+      "uk": "Ґорр",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/gorr.png",
+      "aliases": []
+    },
+    {
+      "id": "green-goblin",
+      "name": "Green Goblin",
+      "uk": "Зелений Гоблін",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/green-goblin.png",
+      "aliases": []
+    },
+    {
+      "id": "groot",
+      "name": "Groot",
+      "uk": "Ґрут",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/groot.png",
+      "aliases": []
+    },
+    {
+      "id": "gwenom",
+      "name": "Gwenom",
+      "uk": "Ґвеном",
+      "aliases": [
+        "гвеном"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/gwenom.png"
+    },
+    {
+      "id": "havok",
+      "name": "Havok",
+      "uk": "Гавок",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/havok.png",
+      "aliases": []
+    },
+    {
+      "id": "hawkeye-robot",
+      "name": "Hawkeye (Robot)",
+      "uk": "Соколине Око (Робот)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hawkeye-robot.png",
+      "aliases": []
+    },
+    {
+      "id": "hellverine",
+      "name": "Hellverine",
+      "uk": "Пекельний Росомаха",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hellverine.png",
+      "aliases": []
+    },
+    {
+      "id": "hercules",
+      "name": "Hercules",
+      "uk": "Геркулес",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hercules.png",
+      "aliases": []
+    },
+    {
+      "id": "hit-monkey",
+      "name": "Hit-Monkey",
+      "uk": "Мавпа-Кілер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hit-monkey.png",
+      "aliases": []
+    },
+    {
+      "id": "howard-the-duck",
+      "name": "Howard the Duck",
+      "uk": "Качур Говард",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/howard-the-duck.png",
+      "aliases": []
+    },
+    {
+      "id": "hulk",
+      "name": "Hulk",
+      "uk": "Галк",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hulk.png",
+      "aliases": []
+    },
+    {
+      "id": "human-torch-jim",
+      "name": "Human Torch (Jim)",
+      "uk": "Людина-Смолоскип (Джим)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/human-torch-jim.png",
+      "aliases": []
+    },
+    {
+      "id": "hyperion",
+      "name": "Hyperion",
+      "uk": "Гіперіон",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/hyperion.png",
+      "aliases": []
+    },
+    {
+      "id": "invisible-woman",
+      "name": "Invisible Woman",
+      "uk": "Невидима Жінка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/invisible-woman.png",
+      "aliases": []
+    },
+    {
+      "id": "iron-man",
+      "name": "Iron Man",
+      "uk": "Залізна Людина",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/iron-man.png",
+      "aliases": []
+    },
+    {
+      "id": "jean-grey",
+      "name": "Jean Grey",
+      "uk": "Джин Ґрей",
+      "aliases": [
+        "джін грей"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/jean-grey.png"
+    },
+    {
+      "id": "jessica-jones",
+      "name": "Jessica Jones",
+      "uk": "Джессіка Джонс",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/jessica-jones.png",
+      "aliases": []
+    },
+    {
+      "id": "jocasta",
+      "name": "Jocasta",
+      "uk": "Йокаста",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/jocasta.png",
+      "aliases": []
+    },
+    {
+      "id": "jubilee",
+      "name": "Jubilee",
+      "uk": "Джубілі",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/jubilee.png",
+      "aliases": []
+    },
+    {
+      "id": "juggernaut",
+      "name": "Juggernaut",
+      "uk": "Джаггернаут",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/juggernaut.png",
+      "aliases": []
+    },
+    {
+      "id": "kingpin",
+      "name": "Kingpin",
+      "uk": "Кінґпін",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/kingpin.png",
+      "aliases": []
+    },
+    {
+      "id": "korg",
+      "name": "Korg",
+      "uk": "Корґ",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/korg.png",
+      "aliases": []
+    },
+    {
+      "id": "kraven-the-hunter",
+      "name": "Kraven the Hunter",
+      "uk": "Крейвен-Мисливець",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/kraven-the-hunter.png",
+      "aliases": []
+    },
+    {
+      "id": "lady-deathstrike",
+      "name": "Lady Deathstrike",
+      "uk": "Леді Смертельний Удар",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/lady-deathstrike.png",
+      "aliases": []
+    },
+    {
+      "id": "lilandra",
+      "name": "Lilandra",
+      "uk": "Ліландра",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/lilandra.png",
+      "aliases": []
+    },
+    {
+      "id": "lizard",
+      "name": "Lizard",
+      "uk": "Ящір",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/lizard.png",
+      "aliases": []
+    },
+    {
+      "id": "madelyne-pryor",
+      "name": "Madelyne Pryor",
+      "uk": "Медлін Прайор",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/madelyne-pryor.png",
+      "aliases": []
+    },
+    {
+      "id": "magik",
+      "name": "Magik",
+      "uk": "Меджик",
+      "aliases": [
+        "маджік"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/magik.png"
+    },
+    {
+      "id": "magneto-phoenix-force",
+      "name": "Magneto (Phoenix Force)",
+      "uk": "Магнето (Сила Фенікса)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/magneto-phoenix-force.png",
+      "aliases": []
+    },
+    {
+      "id": "man-thing",
+      "name": "Man-Thing",
+      "uk": "Людина-Істота",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/man-thing.png",
+      "aliases": []
+    },
+    {
+      "id": "mephisto",
+      "name": "Mephisto",
+      "uk": "Мефісто",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/mephisto.png",
+      "aliases": []
+    },
+    {
+      "id": "mister-negative",
+      "name": "Mister Negative",
+      "uk": "Містер Негатив",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/mister-negative.png",
+      "aliases": []
+    },
+    {
+      "id": "moon-girl",
+      "name": "Moon Girl",
+      "uk": "Місячна Дівчина",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/moon-girl.png",
+      "aliases": []
+    },
+    {
+      "id": "moon-knight",
+      "name": "Moon Knight",
+      "uk": "Місячний Лицар",
+      "aliases": [
+        "лунний рицарь",
+        "мункнайт",
+        "муннайт"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/moon-knight.png"
+    },
+    {
+      "id": "mordo",
+      "name": "Mordo",
+      "uk": "Мордо",
+      "aliases": [
+        "мордо"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/mordo.png"
+    },
+    {
+      "id": "morph",
+      "name": "Morph",
+      "uk": "Морф",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/morph.png",
+      "aliases": []
+    },
+    {
+      "id": "ms-marvel",
+      "name": "Ms. Marvel",
+      "uk": "Міс Марвел",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ms-marvel.png",
+      "aliases": []
+    },
+    {
+      "id": "ms-marvel-hard-light",
+      "name": "Ms. Marvel (Hard Light)",
+      "uk": "Міс Марвел (Тверде Світло)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ms-marvel-hard-light.png",
+      "aliases": []
+    },
+    {
+      "id": "namor",
+      "name": "Namor",
+      "uk": "Неймор",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/namor.png",
+      "aliases": []
+    },
+    {
+      "id": "negasonic",
+      "name": "Negasonic",
+      "uk": "Негасонік",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/negasonic.png",
+      "aliases": []
+    },
+    {
+      "id": "nick-fury",
+      "name": "Nick Fury",
+      "uk": "Нік Ф’юрі",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/nick-fury.png",
+      "aliases": []
+    },
+    {
+      "id": "nico-minoru",
+      "name": "Nico Minoru",
+      "uk": "Ніко Мінору",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/nico-minoru.png",
+      "aliases": []
+    },
+    {
+      "id": "night-thrasher",
+      "name": "Night Thrasher",
+      "uk": "Нічний Громило",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/night-thrasher.png",
+      "aliases": []
+    },
+    {
+      "id": "nightcrawler",
+      "name": "Nightcrawler",
+      "uk": "Нічний Змій",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/nightcrawler.png",
+      "aliases": []
+    },
+    {
+      "id": "nimrod",
+      "name": "Nimrod",
+      "uk": "Німрод",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/nimrod.png",
+      "aliases": []
+    },
+    {
+      "id": "nobu",
+      "name": "Nobu",
+      "uk": "Нобу",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/nobu.png",
+      "aliases": []
+    },
+    {
+      "id": "northstar",
+      "name": "Northstar",
+      "uk": "Полярна Зірка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/northstar.png",
+      "aliases": []
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "uk": "Нова",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/nova.png",
+      "aliases": []
+    },
+    {
+      "id": "nova-sam-alexander",
+      "name": "Nova (Sam Alexander)",
+      "uk": "Нова (Сем Александер)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/nova-sam-alexander.png",
+      "aliases": []
+    },
+    {
+      "id": "omega-red-phoenix-force",
+      "name": "Omega Red (Phoenix Force)",
+      "uk": "Омега Ред (Сила Фенікса)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/omega-red-phoenix-force.png",
+      "aliases": []
+    },
+    {
+      "id": "omega-sentinel",
+      "name": "Omega Sentinel",
+      "uk": "Омега-Вартовий",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/omega-sentinel.png",
+      "aliases": []
+    },
+    {
+      "id": "peni-parker",
+      "name": "Peni Parker",
+      "uk": "Пені Паркер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/peni-parker.png",
+      "aliases": []
+    },
+    {
+      "id": "peter-b-parker",
+      "name": "Peter B. Parker",
+      "uk": "Пітер Б. Паркер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/peter-b-parker.png",
+      "aliases": []
+    },
+    {
+      "id": "phantom-rider",
+      "name": "Phantom Rider",
+      "uk": "Примарний Вершник",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/phantom-rider.png",
+      "aliases": []
+    },
+    {
+      "id": "phoenix",
+      "name": "Phoenix",
+      "uk": "Фенікс",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/phoenix.png",
+      "aliases": []
+    },
+    {
+      "id": "photon",
+      "name": "Photon",
+      "uk": "Фотон",
+      "aliases": [
+        "фатон",
+        "фотон"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/photon.png"
+    },
+    {
+      "id": "polaris",
+      "name": "Polaris",
+      "uk": "Поляріс",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/polaris.png",
+      "aliases": []
+    },
+    {
+      "id": "proxima-midnight",
+      "name": "Proxima Midnight",
+      "uk": "Проксіма Міднайт",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/proxima-midnight.png",
+      "aliases": []
+    },
+    {
+      "id": "punisher",
+      "name": "Punisher",
+      "uk": "Каратель",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/punisher.png",
+      "aliases": []
+    },
+    {
+      "id": "quake",
+      "name": "Quake",
+      "uk": "Трус",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/quake.png",
+      "aliases": []
+    },
+    {
+      "id": "rachel-cole-alves",
+      "name": "Rachel Cole-Alves",
+      "uk": "Рейчел Коул-Алвес",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/rachel-cole-alves.png",
+      "aliases": []
+    },
+    {
+      "id": "rachel-summers",
+      "name": "Rachel Summers",
+      "uk": "Рейчел Саммерс",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/rachel-summers.png",
+      "aliases": []
+    },
+    {
+      "id": "red-goblin",
+      "name": "Red Goblin",
+      "uk": "Червоний Гоблін",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/red-goblin.png",
+      "aliases": []
+    },
+    {
+      "id": "red-hulk",
+      "name": "Red Hulk",
+      "uk": "Червоний Галк",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/red-hulk.png",
+      "aliases": []
+    },
+    {
+      "id": "rhino",
+      "name": "Rhino",
+      "uk": "Носоріг",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/rhino.png",
+      "aliases": []
+    },
+    {
+      "id": "rocket-raccoon",
+      "name": "Rocket Raccoon",
+      "uk": "Єнот Ракета",
+      "aliases": [
+        "рокету",
+        "рокета"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/rocket-raccoon.png"
+    },
+    {
+      "id": "ronin",
+      "name": "Ronin",
+      "uk": "Ронін",
+      "aliases": [
+        "ronin"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ronin.png"
+    },
+    {
+      "id": "sabretooth",
+      "name": "Sabretooth",
+      "uk": "Шаблезубий",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sabretooth.png",
+      "aliases": []
+    },
+    {
+      "id": "sasquatch",
+      "name": "Sasquatch",
+      "uk": "Сасквоч",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sasquatch.png",
+      "aliases": []
+    },
+    {
+      "id": "satana",
+      "name": "Satana",
+      "uk": "Сатана",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/satana.png",
+      "aliases": []
+    },
+    {
+      "id": "scarlet-witch",
+      "name": "Scarlet Witch",
+      "uk": "Багряна Відьма",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/scarlet-witch.png",
+      "aliases": []
+    },
+    {
+      "id": "scientist-supreme",
+      "name": "Scientist Supreme",
+      "uk": "Верховна Вчена",
+      "aliases": [
+        "супреме",
+        "зелена лікарка"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/scientist-supreme.png"
+    },
+    {
+      "id": "scorpion-breaker",
+      "name": "Scorpion (Breaker)",
+      "uk": "Скорпіон (Руйнівник)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/scorpion-breaker.png",
+      "aliases": []
+    },
+    {
+      "id": "sebastian-shaw",
+      "name": "Sebastian Shaw",
+      "uk": "Себастьян Шоу",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sebastian-shaw.png",
+      "aliases": []
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "uk": "Вартовий",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sentinel.png",
+      "aliases": []
+    },
+    {
+      "id": "shocker",
+      "name": "Shocker",
+      "uk": "Шокер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/shocker.png",
+      "aliases": []
+    },
+    {
+      "id": "silver-sable",
+      "name": "Silver Sable",
+      "uk": "Срібна Соболиця",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/silver-sable.png",
+      "aliases": []
+    },
+    {
+      "id": "silver-surfer",
+      "name": "Silver Surfer",
+      "uk": "Срібний Серфер",
+      "aliases": [
+        "серебряний серфер"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/silver-surfer.png"
+    },
+    {
+      "id": "songbird",
+      "name": "Songbird",
+      "uk": "Співоча Пташка",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/songbird.png",
+      "aliases": []
+    },
+    {
+      "id": "speedball",
+      "name": "Speedball",
+      "uk": "Спідбол",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/speedball.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-woman",
+      "name": "Spider Woman",
+      "uk": "Жінка-Павук",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-woman.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-man",
+      "name": "Spider-Man",
+      "uk": "Людина-Павук",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-man.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-man-big-time",
+      "name": "Spider-Man (Big Time)",
+      "uk": "Людина-Павук (Великий Час)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-man-big-time.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-man-miles",
+      "name": "Spider-Man (Miles)",
+      "uk": "Людина-Павук (Майлз)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-man-miles.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-man-noir",
+      "name": "Spider-Man (Noir)",
+      "uk": "Людина-Павук (Нуар)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-man-noir.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-man-pavitr",
+      "name": "Spider-Man (Pavitr)",
+      "uk": "Людина-Павук (Павітр)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-man-pavitr.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-man-2099",
+      "name": "Spider-Man 2099",
+      "uk": "Людина-Павук 2099",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-man-2099.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-slayer",
+      "name": "Spider-Slayer",
+      "uk": "Вбивця Павуків",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-slayer.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-weaver",
+      "name": "Spider-Weaver",
+      "uk": "Павучиха-Ткаля",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-weaver.png",
+      "aliases": []
+    },
+    {
+      "id": "star-lord-annihilation",
+      "name": "Star-Lord (Annihilation)",
+      "uk": "Зоряний Лорд (Анігіляція)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/star-lord-annihilation.png",
+      "aliases": []
+    },
+    {
+      "id": "storm",
+      "name": "Storm",
+      "uk": "Шторм",
+      "aliases": [
+        "шторм"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/storm.png"
+    },
+    {
+      "id": "sunfire",
+      "name": "Sunfire",
+      "uk": "Сонячний Вогонь",
+      "aliases": [
+        "санфаєр"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sunfire.png"
+    },
+    {
+      "id": "sunspot",
+      "name": "Sunspot",
+      "uk": "Сонячна Пляма",
+      "aliases": [
+        "санспот"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/sunspot.png"
+    },
+    {
+      "id": "super-skrull",
+      "name": "Super Skrull",
+      "uk": "Суперскрулл",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/super-skrull.png",
+      "aliases": []
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm",
+      "uk": "Рій",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/swarm.png",
+      "aliases": []
+    },
+    {
+      "id": "taskmaster",
+      "name": "Taskmaster",
+      "uk": "Таскмайстер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/taskmaster.png",
+      "aliases": []
+    },
+    {
+      "id": "thanos-endgame",
+      "name": "Thanos (Endgame)",
+      "uk": "Танос (Завершення)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/thanos-endgame.png",
+      "aliases": []
+    },
+    {
+      "id": "the-hood",
+      "name": "The Hood",
+      "uk": "Каптур",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/the-hood.png",
+      "aliases": []
+    },
+    {
+      "id": "the-leader",
+      "name": "The Leader",
+      "uk": "Лідер",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/the-leader.png",
+      "aliases": []
+    },
+    {
+      "id": "ultimus",
+      "name": "Ultimus",
+      "uk": "Ультімус",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ultimus.png",
+      "aliases": []
+    },
+    {
+      "id": "ultron",
+      "name": "Ultron",
+      "uk": "Альтрон",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/ultron.png",
+      "aliases": []
+    },
+    {
+      "id": "victoria-hand",
+      "name": "Victoria Hand",
+      "uk": "Вікторія Генд",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/victoria-hand.png",
+      "aliases": []
+    },
+    {
+      "id": "vision",
+      "name": "Vision",
+      "uk": "Віжен",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/vision.png",
+      "aliases": []
+    },
+    {
+      "id": "void-knight",
+      "name": "Void Knight",
+      "uk": "Лицар Порожнечі",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/void-knight.png",
+      "aliases": []
+    },
+    {
+      "id": "warlock",
+      "name": "Warlock",
+      "uk": "Ворлок",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/warlock.png",
+      "aliases": []
+    },
+    {
+      "id": "wolfsbane",
+      "name": "Wolfsbane",
+      "uk": "Вовкобій",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/wolfsbane.png",
+      "aliases": []
+    },
+    {
+      "id": "wolverine",
+      "name": "Wolverine",
+      "uk": "Росомаха",
+      "aliases": [
+        "россомаха",
+        "росомаха"
+      ],
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/wolverine.png"
+    },
+    {
+      "id": "yo-yo",
+      "name": "Yo-Yo",
+      "uk": "Йо-Йо",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/yo-yo.png",
+      "aliases": []
+    },
+    {
+      "id": "thor-infinity-war",
+      "name": "Thor (Infinity War)",
+      "uk": "Тор (Війна нескінченності)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/thor-infinity-war.png",
+      "aliases": []
+    },
+    {
+      "id": "spider-woman-julia",
+      "name": "Spider-Woman (Julia)",
+      "uk": "Жінка-Павук (Джулія)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/spider-woman-julia.png",
+      "aliases": []
+    },
+    {
+      "id": "blade-mighty",
+      "name": "Blade (Mighty)",
+      "uk": "Блейд (Могутній)",
+      "image": "https://raw.githubusercontent.com/Diffuzy/msf-portraits/91526e8abda4a0813c56600b121b73fd705eaffa/portraits/blade-mighty.png",
+      "aliases": []
+    },
+    {
+      "id": "morbius",
+      "name": "Morbius",
+      "uk": "Морбіус",
+      "image": null,
+      "aliases": []
+    },
+    {
+      "id": "dracula",
+      "name": "Dracula",
+      "uk": "Дракула",
+      "image": null,
+      "aliases": []
+    },
+    {
+      "id": "mysterio",
+      "name": "Mysterio",
+      "uk": "Містеріо",
+      "image": null,
+      "aliases": []
+    },
+    {
+      "id": "maestro",
+      "name": "Maestro",
+      "uk": "Маестро",
+      "image": "towers/portraits/maestro.png",
+      "aliases": [
+        "Маестро",
+        "Maestro"
+      ]
+    },
+    {
+      "id": "mole-man",
+      "name": "Mole Man",
+      "uk": "Людина-Кріт",
+      "image": null,
+      "aliases": [
+        "Людина-Кріт",
+        "Mole Man"
+      ]
+    },
+    {
+      "id": "modok",
+      "name": "M.O.D.O.K.",
+      "uk": "М.О.Д.О.К.",
+      "image": null,
+      "aliases": [
+        "М.О.Д.О.К.",
+        "M.O.D.O.K."
+      ]
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "uk": "Бастіон",
+      "image": null,
+      "aliases": [
+        "Бастіон",
+        "Bastion"
+      ]
+    }
+  ]
+}

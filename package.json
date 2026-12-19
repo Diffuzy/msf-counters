@@ -1,0 +1,9 @@
+{
+  "name": "msf-counters",
+  "private": true,
+  "version": "3.0.0",
+  "scripts": {
+    "test": "node --test tests/tower-domain.cjs && node tests/tower-routes.cjs && node tests/war-data.cjs && node scripts/validate-content.cjs",
+    "serve": "python3 -m http.server 8080"
+  }
+}

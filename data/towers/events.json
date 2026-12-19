@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "events": [{
+    "id": "stark-tower",
+    "name": "STARK Tower",
+    "editions": [{"id": "stark-omega-initial", "name": "Поточна добірка", "towerIds": ["stark-tower-omega"]}]
+  }]
+}
