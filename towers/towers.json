@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "towers": [
+    {
+      "id": "stark-tower-omega",
+      "name": "STARK Tower",
+      "difficulty": "Omega",
+      "floors": [
+        {
+          "id": "floor-1",
+          "number": 1,
+          "power": 15623514,
+          "baseHeroes": [
+            "iron-monger",
+            "crossbones",
+            "whiplash",
+            "yellowjacket",
+            "ulysses-klaue"
+          ],
+          "packName": "Iron Raiders",
+          "note": "",
+          "variants": []
+        },
+        {
+          "id": "floor-2",
+          "number": 2,
+          "power": 14194990,
+          "baseHeroes": [
+            "magneto-phoenix-force",
+            "rogue",
+            "omega-red-phoenix-force",
+            "hawkeye",
+            "jean-grey"
+          ],
+          "packName": "Phoenix Force + Rogue + Hawkeye + Jean Grey",
+          "note": "",
+          "variants": []
+        },
+        {
+          "id": "floor-3",
+          "number": 3,
+          "power": 18469390,
+          "baseHeroes": [
+            "blade-mighty",
+            "rachel-cole-alves",
+            "spider-woman-julia",
+            "spider-man",
+            "hulk"
+          ],
+          "packName": "Amazing Avengers",
+          "note": "",
+          "variants": []
+        },
+        {
+          "id": "floor-4",
+          "number": 4,
+          "power": null,
+          "baseHeroes": [
+            "silver-surfer-breaker",
+            "storm-mighty",
+            "oath",
+            "sentry",
+            "red-guardian"
+          ],
+          "packName": "Silver Surfer (Breaker) + Storm (Mighty) + Oath + Sentry + Red Guardian",
+          "note": "",
+          "variants": []
+        },
+        {
+          "id": "floor-5",
+          "number": 5,
+          "power": null,
+          "baseHeroes": [
+            "ultron",
+            "vision",
+            "hawkeye-robot",
+            "human-torch-jim",
+            "jocasta"
+          ],
+          "packName": "A.I. Avengers",
+          "note": "",
+          "variants": []
+        }
+      ]
+    }
+  ]
+}
