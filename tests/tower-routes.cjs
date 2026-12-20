@@ -89,7 +89,7 @@ const click = (dataset, extra = {}) => ({
 });
 const submit = { preventDefault() {} };
 (async () => {
-  assert.equal(seed.towers[0].blocks[0].routes.length, 3);
+  assert.equal(seed.towers[0].blocks[0].routes.length, 4);
   assert.equal(
     seed.towers[0].blocks[0].routes[2].floors[0].packName,
     "Iron Raiders",
@@ -315,15 +315,13 @@ const submit = { preventDefault() {} };
   const personal = await app();
   const snapshot = JSON.stringify(seed);
   const mark = (target, id, checked) =>
-    target
-      .get("floor-content")
-      .handlers.change({
-        target: {
-          dataset: { verifiedFloor: id },
-          checked,
-          closest: () => ({ classList: { toggle() {} } }),
-        },
-      });
+    target.get("floor-content").handlers.change({
+      target: {
+        dataset: { verifiedFloor: id },
+        checked,
+        closest: () => ({ classList: { toggle() {} } }),
+      },
+    });
   mark(personal, "floor-1", true);
   const markerData = JSON.parse(storage.get("msf-tower-planner-v3"));
   assert.equal(Object.keys(markerData.verifications).length, 1);
@@ -336,21 +334,17 @@ const submit = { preventDefault() {} };
   assert(!restored.get("floor-content").innerHTML.includes("Не перевірено"));
   assert(!restored.get("floor-content").innerHTML.includes("Пак для кімнати"));
   assert.match(restored.get("floor-content").innerHTML, /<h3>Hybrid<\/h3>/);
-  restored
-    .get("route-list")
-    .handlers.change({
-      target: { name: "route", value: "stark-omega-route-2" },
-    });
+  restored.get("route-list").handlers.change({
+    target: { name: "route", value: "stark-omega-route-2" },
+  });
   assert(
     !/data-verified-floor="floor-1"[^>]*checked/.test(
       restored.get("floor-content").innerHTML,
     ),
   );
-  restored
-    .get("route-list")
-    .handlers.change({
-      target: { name: "route", value: "stark-omega-route-1" },
-    });
+  restored.get("route-list").handlers.change({
+    target: { name: "route", value: "stark-omega-route-1" },
+  });
   assert.match(
     restored.get("floor-content").innerHTML,
     /data-verified-floor="floor-1"[^>]*checked/,
@@ -392,18 +386,73 @@ const submit = { preventDefault() {} };
   // Backups restore personal marks; sharing a variant does not transfer them.
   storage.clear();
   const back = await app();
-  await back
-    .get("import")
-    .handlers.change({
-      target: {
-        files: [{ size: 100, text: async () => JSON.stringify(privateBackup) }],
-        value: "x",
-      },
-    });
+  await back.get("import").handlers.change({
+    target: {
+      files: [{ size: 100, text: async () => JSON.stringify(privateBackup) }],
+      value: "x",
+    },
+  });
   assert.match(
     back.get("floor-content").innerHTML,
     /data-verified-floor="floor-1"[^>]*checked/,
   );
+  storage.clear();
+  const guideApp = await app();
+  assert.equal(guideApp.get("difficulty-badge").textContent, "Mythic");
+  assert(!guideApp.get("floor-content").innerHTML.includes("room-instruction"));
+  guideApp
+    .get("route-list")
+    .handlers.change({
+      target: { name: "route", value: "stark-omega-route-4" },
+    });
+  assert.equal(guideApp.get("difficulty-badge").textContent, "Omega");
+  assert.equal(
+    (
+      guideApp
+        .get("floor-content")
+        .innerHTML.match(/class="room-instruction"/g) || []
+    ).length,
+    5,
+  );
+  assert.match(guideApp.get("floor-content").innerHTML, /Mole Man/);
+  guideApp.get("clone-route").handlers.click();
+  guideApp.get("route-name").value = "Копія гайда";
+  guideApp.get("route-form").handlers.submit(submit);
+  assert.equal(
+    JSON.parse(storage.get("msf-tower-planner-v3")).routes[0].difficulty,
+    "Omega",
+  );
+  const guideReload = await app();
+  assert.equal(guideReload.get("difficulty-badge").textContent, "Omega");
+  assert.equal(
+    (
+      guideReload
+        .get("floor-content")
+        .innerHTML.match(/class="room-instruction"/g) || []
+    ).length,
+    5,
+  );
+  guideReload.get("export-route").handlers.click();
+  const instructionExport = JSON.parse(await guideReload.exported().text());
+  assert.equal(
+    instructionExport.data.routes[0].floors[0].instruction.sourceName,
+    "Marvel Church",
+  );
+  instructionExport.data.routes[0].id = "unsafe-instruction";
+  instructionExport.data.routes[0].floors[0].instruction.sourceUrl =
+    "javascript:alert(1)";
+  const beforeUnsafe = storage.get("msf-tower-planner-v3");
+  await guideReload
+    .get("import")
+    .handlers.change({
+      target: {
+        files: [
+          { size: 100, text: async () => JSON.stringify(instructionExport) },
+        ],
+        value: "x",
+      },
+    });
+  assert.equal(storage.get("msf-tower-planner-v3"), beforeUnsafe);
   // Old v1 variants are preserved as full route copies; old storage is retained.
   storage.clear();
   const old = {

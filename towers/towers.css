@@ -1385,3 +1385,66 @@ button,
     gap: 14px;
   }
 }
+
+.intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.difficulty-badge {
+  border: 1px solid #796395;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 16px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.room-instruction {
+  margin: 10px 0 0;
+}
+.room-instruction summary {
+  cursor: pointer;
+  display: inline-flex;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.room-instruction summary:hover,
+.room-instruction[open] summary {
+  color: var(--accent);
+  background: var(--soft);
+}
+.instruction-body {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.instruction-body p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-line;
+}
+.instruction-body a {
+  display: inline-block;
+  font-size: 12px;
+  margin-top: 10px;
+}
+@media (min-width: 360px) {
+  .route-list:has(.route-card:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 359px) {
+  .route-list:has(.route-card:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -130,8 +130,17 @@
         (p) => signature(p.heroes) === signature(floor.heroes),
       );
     if (!preset) return "Hybrid";
-    const approved=seeds.towers.flatMap(t=>t.blocks.flatMap(b=>b.routes.flatMap(r=>r.floors))).find(f=>f.packName&&!/[+,]/.test(f.packName)&&signature(f.heroes)===signature(floor.heroes));
-    return approved?.packName||preset.name;
+    const approved = seeds.towers
+      .flatMap((t) =>
+        t.blocks.flatMap((b) => b.routes.flatMap((r) => r.floors)),
+      )
+      .find(
+        (f) =>
+          f.packName &&
+          !/[+,]/.test(f.packName) &&
+          signature(f.heroes) === signature(floor.heroes),
+      );
+    return approved?.packName || preset.name;
   }
 
   function verificationKey(
@@ -178,9 +187,12 @@
     $("tower-select").innerHTML = towers()
       .map(
         (t) =>
-          `<option value="${esc(t.id)}" ${t.id === activeTower ? "selected" : ""}>${esc(t.name)}${t.difficulty ? " · " + esc(t.difficulty) : ""}</option>`,
+          `<option value="${esc(t.id)}" ${t.id === activeTower ? "selected" : ""}>${esc(t.name)}</option>`,
       )
       .join("");
+    $("difficulty-badge").textContent =
+      route.difficulty || tower.difficulty || "";
+    $("difficulty-badge").hidden = !(route.difficulty || tower.difficulty);
     $("route-list").innerHTML = available
       .map(
         (r) =>
@@ -220,9 +232,32 @@
       );
     } catch {}
   }
+  function instructionMarkup(floor) {
+    const guide = floor.instruction;
+    if (!guide?.text) return "";
+    return `<details class="room-instruction"><summary>Інструкція<span class="sr"> · кімната ${floor.number}</span></summary><div class="instruction-body"><p>${esc(guide.text)}</p>${guide.sourceUrl ? `<a href="${esc(guide.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(guide.sourceName || "Джерело")}${guide.difficulty ? " · " + esc(guide.difficulty) : ""}</a>` : ""}</div></details>`;
+  }
+  function cleanInstruction(guide) {
+    if (!guide) return undefined;
+    const out = { text: text(guide.text, 3000) };
+    if (guide.sourceUrl) {
+      let url;
+      try {
+        url = new URL(guide.sourceUrl);
+      } catch {
+        throw Error("Некоректне посилання інструкції.");
+      }
+      if (url.protocol !== "https:")
+        throw Error("Посилання інструкції має використовувати HTTPS.");
+      out.sourceUrl = text(url.href, 500);
+      out.sourceName = text(guide.sourceName || "Джерело", 100);
+    }
+    if (guide.difficulty) out.difficulty = text(guide.difficulty, 60);
+    return out;
+  }
   function floorMarkup(tower, route, floor, floors, index) {
     const checked = local.verifications?.[verificationKey(floor)] === true;
-    return `<article class="floor-section ${floor.id === activeFloor ? "active" : ""}" data-floor-section="${esc(floor.id)}" aria-labelledby="heading-${esc(floor.id)}"><div class="floor-heading"><h2 id="heading-${esc(floor.id)}">Кімната ${floor.number}</h2></div><div class="enemy"><div class="enemy-title"><h3>${esc(packTitle(floor))}</h3><div class="pack-meta">${floor.power == null ? "" : `<span class="power" title="${route.shared ? "Сила паку автора" : "Сила мого паку"}">${Number(floor.power).toLocaleString("uk-UA")}</span>`}<label class="personal-check ${checked ? "is-checked" : ""}" title="Перевірено мною · лише в цьому браузері"><input type="checkbox" data-verified-floor="${esc(floor.id)}" aria-label="Кімната ${floor.number}: перевірено мною" ${checked ? "checked" : ""}><span class="sr">Перевірено мною</span></label></div></div><div class="squad">${floor.heroes.map(imageMarkup).join("")}</div>${floor.notes ? `<p class="floor-notes">${esc(floor.notes)}</p>` : ""}</div>${route.shared ? "" : `<button class="edit-pack" data-action="edit-pack" data-pack-floor="${esc(floor.id)}">Редагувати пак</button>`}<div class="floor-controls"><button data-action="prev-floor" ${index === 0 ? "disabled" : ""}>Попередня кімната</button><span class="muted">${index + 1} / ${floors.length}</span><button data-action="next-floor" ${index === floors.length - 1 ? "disabled" : ""}>Наступна кімната</button></div></article>`;
+    return `<article class="floor-section ${floor.id === activeFloor ? "active" : ""}" data-floor-section="${esc(floor.id)}" aria-labelledby="heading-${esc(floor.id)}"><div class="floor-heading"><h2 id="heading-${esc(floor.id)}">Кімната ${floor.number}</h2></div><div class="enemy"><div class="enemy-title"><h3>${esc(packTitle(floor))}</h3><div class="pack-meta">${floor.power == null ? "" : `<span class="power" title="${route.shared ? "Сила паку автора" : "Сила мого паку"}">${Number(floor.power).toLocaleString("uk-UA")}</span>`}<label class="personal-check ${checked ? "is-checked" : ""}" title="Перевірено мною · лише в цьому браузері"><input type="checkbox" data-verified-floor="${esc(floor.id)}" aria-label="Кімната ${floor.number}: перевірено мною" ${checked ? "checked" : ""}><span class="sr">Перевірено мною</span></label></div></div><div class="squad">${floor.heroes.map(imageMarkup).join("")}</div>${floor.notes ? `<p class="floor-notes">${esc(floor.notes)}</p>` : ""}</div>${instructionMarkup(floor)}${route.shared ? "" : `<button class="edit-pack" data-action="edit-pack" data-pack-floor="${esc(floor.id)}">Редагувати пак</button>`}<div class="floor-controls"><button data-action="prev-floor" ${index === 0 ? "disabled" : ""}>Попередня кімната</button><span class="muted">${index + 1} / ${floors.length}</span><button data-action="next-floor" ${index === floors.length - 1 ? "disabled" : ""}>Наступна кімната</button></div></article>`;
   }
   function routeDialog(mode) {
     routeDialogMode = mode;
@@ -340,6 +375,9 @@
       power: power(f.power),
       notes: text(f.notes || ""),
       result,
+      ...(f.instruction
+        ? { instruction: cleanInstruction(f.instruction) }
+        : {}),
     };
   }
   function cleanLocal(raw) {
@@ -412,6 +450,7 @@
           name: text(r.name, 100),
           floors,
           updatedAt: text(r.updatedAt || "", 60),
+          ...(r.difficulty ? { difficulty: text(r.difficulty, 60) } : {}),
         };
       const conflicts = MsfTower.validateRoute(
         route,
@@ -561,8 +600,12 @@
       data = blank();
       data.customTowers.push({
         id: towerId,
-        name: tower.name + " · " + (tower.difficulty || "") + " · копія блоку",
-        difficulty: tower.difficulty || "",
+        name:
+          tower.name +
+          " · " +
+          (route.difficulty || tower.difficulty || "") +
+          " · копія блоку",
+        difficulty: route.difficulty || tower.difficulty || "",
       });
       data.customBlocks.push({
         id: block.id,
@@ -758,6 +801,7 @@
             towerId: activeTower,
             blockId: activeBlock,
             basedOn: { id: source.id, revision: source.revision || 1 },
+            difficulty: source.difficulty || currentTower().difficulty || "",
             name,
             ...(source.needsReview ? { needsReview: true } : {}),
             floors: source.floors.map((f) => ({
@@ -866,6 +910,11 @@
         );
         if (verificationKey(route.floors[i]) !== verificationKey(updated))
           delete local.verifications?.[verificationKey(route.floors[i])];
+        if (
+          JSON.stringify(route.floors[i].heroes) !==
+          JSON.stringify(updated.heroes)
+        )
+          delete updated.instruction;
         route.floors[i] = updated;
         delete route.needsReview;
         route.updatedAt = new Date().toISOString();

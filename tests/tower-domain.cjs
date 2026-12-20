@@ -6,7 +6,7 @@ const seeds = require("../data/towers/towers.json"),
   catalog = require("../data/heroes.json"),
   known = new Set(catalog.heroes.map((h) => h.id));
 const source = seeds.towers[0].blocks[0];
-test("all three approved first-block variants contain 25 distinct known heroes", () => {
+test("all published first-block variants contain 25 distinct known heroes", () => {
   for (const route of source.routes)
     assert.deepEqual(domain.validateRoute(route, source, known), []);
 });
@@ -92,7 +92,7 @@ test("block selection is independent, published data is never mutated", () => {
     towerId = seeds.towers[0].id;
   local.customBlocks.push({ id: "b2", towerId, start: 6, size: 5 });
   local.routes.push({ id: "mine", towerId, blockId: "b2", floors: [] });
-  assert.equal(domain.routesFor(seeds, local, towerId, "block-1").length, 3);
+  assert.equal(domain.routesFor(seeds, local, towerId, "block-1").length, 4);
   assert.equal(domain.routesFor(seeds, local, towerId, "b2").length, 1);
   const route = domain.routesFor(seeds, local, towerId, "block-1")[0];
   route.name = "changed";

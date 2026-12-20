@@ -4,7 +4,7 @@
     {
       "id": "stark-tower-omega",
       "name": "STARK Tower",
-      "difficulty": "Omega",
+      "difficulty": "Mythic",
       "eventId": "stark-tower",
       "editionId": "stark-omega-initial",
       "blocks": [
@@ -12,7 +12,7 @@
           "id": "block-1",
           "start": 1,
           "size": 5,
-          "revision": 1,
+          "revision": 2,
           "routes": [
             {
               "id": "stark-omega-route-1",
@@ -94,7 +94,8 @@
                   "result": "untested"
                 }
               ],
-              "revision": 1
+              "revision": 3,
+              "difficulty": "Mythic"
             },
             {
               "id": "stark-omega-route-2",
@@ -176,7 +177,8 @@
                   "result": "untested"
                 }
               ],
-              "revision": 1
+              "revision": 2,
+              "difficulty": "Mythic"
             },
             {
               "id": "stark-omega-route-3",
@@ -258,7 +260,126 @@
                   "result": "untested"
                 }
               ],
-              "revision": 1
+              "revision": 2,
+              "difficulty": "Mythic"
+            },
+            {
+              "id": "stark-omega-route-4",
+              "name": "Варіант 4 · Omega",
+              "revision": 1,
+              "source": {
+                "name": "Marvel Church",
+                "url": "https://www.marvel.church/doomsday-stark-tower/",
+                "difficulty": "Omega"
+              },
+              "floors": [
+                {
+                  "id": "floor-1",
+                  "number": 1,
+                  "heroes": [
+                    "iron-monger",
+                    "crossbones",
+                    "whiplash",
+                    "yellowjacket",
+                    "ulysses-klaue"
+                  ],
+                  "packName": "Iron Raiders",
+                  "power": null,
+                  "notes": "",
+                  "result": "untested",
+                  "instruction": {
+                    "text": "Першу хвилю пройди базовими атаками. Сильні здібності залиш на другу хвилю з Phoenix Force.",
+                    "sourceName": "Marvel Church",
+                    "sourceUrl": "https://www.marvel.church/doomsday-stark-tower/",
+                    "difficulty": "Omega"
+                  }
+                },
+                {
+                  "id": "floor-2",
+                  "number": 2,
+                  "heroes": [
+                    "ultron",
+                    "vision",
+                    "hawkeye-robot",
+                    "human-torch-jim",
+                    "jocasta"
+                  ],
+                  "packName": "A.I. Avengers",
+                  "power": null,
+                  "notes": "",
+                  "result": "untested",
+                  "instruction": {
+                    "text": "Не бережи здібності. Спочатку прибери Warlock і Magik; другу хвилю буде простіше добити.",
+                    "sourceName": "Marvel Church",
+                    "sourceUrl": "https://www.marvel.church/doomsday-stark-tower/",
+                    "difficulty": "Omega"
+                  }
+                },
+                {
+                  "id": "floor-3",
+                  "number": 3,
+                  "heroes": [
+                    "blade-mighty",
+                    "rachel-cole-alves",
+                    "spider-woman-julia",
+                    "spider-man",
+                    "hulk"
+                  ],
+                  "packName": "Amazing Avengers",
+                  "power": null,
+                  "notes": "",
+                  "result": "untested",
+                  "instruction": {
+                    "text": "Спочатку атакуй Black Cat. На другу хвилю збережи здібності: першими прибери Eclipse і Night Thrasher. Eclipse можна оглушити ультою Spider-Man.",
+                    "sourceName": "Marvel Church",
+                    "sourceUrl": "https://www.marvel.church/doomsday-stark-tower/",
+                    "difficulty": "Omega"
+                  }
+                },
+                {
+                  "id": "floor-4",
+                  "number": 4,
+                  "heroes": [
+                    "phoenix",
+                    "magneto-phoenix-force",
+                    "omega-red-phoenix-force",
+                    "storm-mighty",
+                    "sabretooth-breaker"
+                  ],
+                  "packName": "Hybrid",
+                  "power": null,
+                  "notes": "",
+                  "result": "untested",
+                  "instruction": {
+                    "text": "Першими атакуй Quicksilver (Symbiote), Riot і Knull. Використовуй сильні здібності та ульту Storm (Mighty).",
+                    "sourceName": "Marvel Church",
+                    "sourceUrl": "https://www.marvel.church/doomsday-stark-tower/",
+                    "difficulty": "Omega"
+                  }
+                },
+                {
+                  "id": "floor-5",
+                  "number": 5,
+                  "heroes": [
+                    "kang",
+                    "doctor-doom",
+                    "sentry",
+                    "rogue",
+                    "silver-surfer-breaker"
+                  ],
+                  "packName": "Hybrid",
+                  "power": null,
+                  "notes": "",
+                  "result": "untested",
+                  "instruction": {
+                    "text": "У другій хвилі зосередь атаки на Mole Man, потім добий решту.",
+                    "sourceName": "Marvel Church",
+                    "sourceUrl": "https://www.marvel.church/doomsday-stark-tower/",
+                    "difficulty": "Omega"
+                  }
+                }
+              ],
+              "difficulty": "Omega"
             }
           ]
         }

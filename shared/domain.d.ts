@@ -21,6 +21,7 @@ export interface RevisionRef {
   revision: number;
 }
 export interface RoomPack {
+  instruction?: {text: string; sourceName?: string; sourceUrl?: string; difficulty?: string};
   id: string;
   number: number;
   heroes: Array<HeroId | null>;
@@ -30,6 +31,8 @@ export interface RoomPack {
   result: "untested" | "win" | "loss";
 }
 export interface BlockVariant {
+  /** Overrides the default tower difficulty for this strategy, e.g. an Omega guide. */
+  difficulty?: string;
   id: string;
   name: string;
   revision?: number;
