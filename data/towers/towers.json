@@ -12,7 +12,7 @@
           "id": "block-1",
           "start": 1,
           "size": 5,
-          "revision": 2,
+          "revision": 3,
           "routes": [
             {
               "id": "stark-omega-route-1",
@@ -380,6 +380,89 @@
                 }
               ],
               "difficulty": "Omega"
+            },
+            {
+              "id": "stark-mythic-route-5",
+              "name": "Варіант 5",
+              "difficulty": "Mythic",
+              "revision": 1,
+              "floors": [
+                {
+                  "id": "floor-1",
+                  "number": 1,
+                  "heroes": [
+                    "human-torch",
+                    "nightcrawler",
+                    "invisible-woman-mcu",
+                    "maestro",
+                    "mister-fantastic-mcu"
+                  ],
+                  "packName": "Hybrid",
+                  "power": 11064283,
+                  "notes": "",
+                  "result": "untested"
+                },
+                {
+                  "id": "floor-2",
+                  "number": 2,
+                  "heroes": [
+                    "omega-red-phoenix-force",
+                    "storm-mighty",
+                    "jean-grey",
+                    "scorpion-breaker",
+                    "magneto-phoenix-force"
+                  ],
+                  "packName": "Hybrid",
+                  "power": 9125312,
+                  "notes": "",
+                  "result": "untested"
+                },
+                {
+                  "id": "floor-3",
+                  "number": 3,
+                  "heroes": [
+                    "hulk",
+                    "spider-woman-julia",
+                    "blade-mighty",
+                    "spider-man",
+                    "rachel-cole-alves"
+                  ],
+                  "packName": "Amazing Avengers",
+                  "power": 18547320,
+                  "notes": "",
+                  "result": "untested"
+                },
+                {
+                  "id": "floor-4",
+                  "number": 4,
+                  "heroes": [
+                    "hawkeye",
+                    "vision",
+                    "silver-surfer-breaker",
+                    "ultron",
+                    "crossbones"
+                  ],
+                  "packName": "Hybrid",
+                  "power": 6510594,
+                  "notes": "",
+                  "result": "untested"
+                },
+                {
+                  "id": "floor-5",
+                  "number": 5,
+                  "heroes": [
+                    "rogue",
+                    "x-23",
+                    "sauron",
+                    "sentry",
+                    "cyclops-mighty"
+                  ],
+                  "packName": "Hybrid",
+                  "power": 10308669,
+                  "notes": "",
+                  "result": "untested"
+                }
+              ]
             }
           ]
         }
