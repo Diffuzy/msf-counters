@@ -69,6 +69,8 @@ export interface LocalTowerData {
   routes: BlockVariant[];
   selectedRoutes: Record<string, string>;
   selectedBlocks: Record<string, string>;
+  /** Private verification markers keyed by tower, block, variant, room, heroes and power. */
+  verifications?: Record<string, true>;
 }
 export interface WarCounter {
   id: string;

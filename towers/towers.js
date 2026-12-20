@@ -60,6 +60,10 @@
     $("storage-message").textContent =
       "Браузер не дозволяє збереження. Зміни залишаються в пам’яті до закриття сторінки. Зроби експорт, щоб їх не втратити.";
     $("storage-message").classList.add("error");
+    notify(
+      "Браузер не дозволяє збереження. Зроби резервну копію через Налаштування.",
+      true,
+    );
   }
   function save() {
     try {
@@ -115,7 +119,35 @@
     const h = byId[id];
     if (!h)
       return '<div class="hero"><span class="empty-portrait">+</span><span class="hero-name">На вибір</span></div>';
-    return `<div class="hero">${h.image ? `<img class="portrait" src="${esc(h.image)}" alt="${esc(h.name)}" title="${esc(h.name + " [" + h.uk + "]")}" width="64" height="95" loading="lazy">` : `<span class="empty-portrait initials" title="Портрет ще не додано">${esc(h.name)}</span>`}<span class="hero-name">${esc(h.name)}</span></div>`;
+    const longest = Math.max(...h.name.split(/\s+/).map((word) => word.length));
+    return `<div class="hero" style="--name-length:${longest}">${h.image ? `<img class="portrait" src="${esc(h.image)}" alt="${esc(h.name)}" title="${esc(h.name + " [" + h.uk + "]")}" width="64" height="95" loading="lazy">` : `<span class="empty-portrait initials" title="Портрет ще не додано">${esc(h.name)}</span>`}<span class="hero-name">${esc(h.name.replaceAll("-", "‑"))}</span></div>`;
+  }
+  function packTitle(floor) {
+    const signature = (ids) => [...ids].sort().join("|");
+    const preset =
+      floor.heroes.every(Boolean) &&
+      catalogue.presets.find(
+        (p) => signature(p.heroes) === signature(floor.heroes),
+      );
+    if (!preset) return "Hybrid";
+    const approved=seeds.towers.flatMap(t=>t.blocks.flatMap(b=>b.routes.flatMap(r=>r.floors))).find(f=>f.packName&&!/[+,]/.test(f.packName)&&signature(f.heroes)===signature(floor.heroes));
+    return approved?.packName||preset.name;
+  }
+
+  function verificationKey(
+    floor,
+    routeId = activeRoute,
+    towerId = activeTower,
+    blockId = activeBlock,
+  ) {
+    return JSON.stringify([
+      towerId,
+      blockId,
+      routeId,
+      floor.id,
+      floor.heroes,
+      floor.power,
+    ]);
   }
   function selectRoute(routeId) {
     const number = currentFloor()?.number || 1;
@@ -152,7 +184,7 @@
     $("route-list").innerHTML = available
       .map(
         (r) =>
-          `<label class="route-card ${r.id === activeRoute ? "active" : ""}"><input type="radio" name="route" value="${esc(r.id)}" ${r.id === activeRoute ? "checked" : ""}><span><strong>${esc(r.name)}</strong><small>${r.floors.length} кімнат · цей блок</small><small>${r.shared ? "Опублікований" : "Мій варіант · цей браузер"}</small></span></label>`,
+          `<label class="route-card ${r.id === activeRoute ? "active" : ""}"><input type="radio" name="route" value="${esc(r.id)}" ${r.id === activeRoute ? "checked" : ""}><span><strong>${esc(r.name)}</strong></span></label>`,
       )
       .join("");
     $("route-rule").textContent =
@@ -169,7 +201,7 @@
     $("floor-list").innerHTML = floors
       .map(
         (f) =>
-          `<button class="floor-button" data-floor="${esc(f.id)}" ${f.id === activeFloor ? 'aria-current="true"' : ""}><strong>Кімната ${f.number}</strong><small>${esc(f.packName || "Склад ще не визначено")}</small></button>`,
+          `<button class="floor-button" data-floor="${esc(f.id)}" ${f.id === activeFloor ? 'aria-current="true"' : ""}><strong>Кімната ${f.number}</strong><small>${esc(packTitle(f))}</small></button>`,
       )
       .join("");
     const index = floors.findIndex((f) => f.id === activeFloor),
@@ -189,8 +221,8 @@
     } catch {}
   }
   function floorMarkup(tower, route, floor, floors, index) {
-    const allKnown = floor.heroes.every(Boolean);
-    return `<article class="floor-section ${floor.id === activeFloor ? "active" : ""}" data-floor-section="${esc(floor.id)}" aria-labelledby="heading-${esc(floor.id)}"><div class="floor-heading"><div><h2 id="heading-${esc(floor.id)}">Кімната ${floor.number}</h2><p>${esc(tower.name)}${tower.difficulty ? " · " + esc(tower.difficulty) : ""}</p></div><span class="pill">${esc(route.name)}</span></div><div class="enemy"><div class="enemy-title"><h3>Пак для кімнати</h3><span class="power">${floor.power == null ? "Сила не вказана" : Number(floor.power).toLocaleString("uk-UA")}</span></div>${floor.packName ? `<p class="base-name">${esc(floor.packName)}</p>` : ""}<div class="squad">${floor.heroes.map(imageMarkup).join("")}</div><div class="pack-result"><span class="badge ${floor.result === "win" ? "win" : floor.result === "loss" ? "loss" : ""}">${resultNames[floor.result] || resultNames.untested}</span></div>${floor.notes ? `<p class="floor-notes">${esc(floor.notes)}</p>` : ""}${!allKnown ? '<p class="hint">Незаповнені місця можна обрати в редакторі свого маршруту.</p>' : ""}</div>${route.shared ? "" : `<button class="primary" data-action="edit-pack" data-pack-floor="${esc(floor.id)}">Редагувати пак цього кімнати</button>`}<div class="floor-controls"><button data-action="prev-floor" ${index === 0 ? "disabled" : ""}>Попередній поверх</button><span class="muted">${index + 1} / ${floors.length}</span><button data-action="next-floor" ${index === floors.length - 1 ? "disabled" : ""}>Наступний поверх</button></div></article>`;
+    const checked = local.verifications?.[verificationKey(floor)] === true;
+    return `<article class="floor-section ${floor.id === activeFloor ? "active" : ""}" data-floor-section="${esc(floor.id)}" aria-labelledby="heading-${esc(floor.id)}"><div class="floor-heading"><h2 id="heading-${esc(floor.id)}">Кімната ${floor.number}</h2></div><div class="enemy"><div class="enemy-title"><h3>${esc(packTitle(floor))}</h3><div class="pack-meta">${floor.power == null ? "" : `<span class="power" title="${route.shared ? "Сила паку автора" : "Сила мого паку"}">${Number(floor.power).toLocaleString("uk-UA")}</span>`}<label class="personal-check ${checked ? "is-checked" : ""}" title="Перевірено мною · лише в цьому браузері"><input type="checkbox" data-verified-floor="${esc(floor.id)}" aria-label="Кімната ${floor.number}: перевірено мною" ${checked ? "checked" : ""}><span class="sr">Перевірено мною</span></label></div></div><div class="squad">${floor.heroes.map(imageMarkup).join("")}</div>${floor.notes ? `<p class="floor-notes">${esc(floor.notes)}</p>` : ""}</div>${route.shared ? "" : `<button class="edit-pack" data-action="edit-pack" data-pack-floor="${esc(floor.id)}">Редагувати пак</button>`}<div class="floor-controls"><button data-action="prev-floor" ${index === 0 ? "disabled" : ""}>Попередня кімната</button><span class="muted">${index + 1} / ${floors.length}</span><button data-action="next-floor" ${index === floors.length - 1 ? "disabled" : ""}>Наступна кімната</button></div></article>`;
   }
   function routeDialog(mode) {
     routeDialogMode = mode;
@@ -411,6 +443,21 @@
         MsfTower.blocksFor(seeds, out, id).some((b) => b.id === bid)
       )
         out.selectedBlocks[id] = bid;
+    const markers = raw.verifications || {};
+    if (
+      typeof markers !== "object" ||
+      Array.isArray(markers) ||
+      Object.keys(markers).length > 10000
+    )
+      throw Error("Некоректні позначки перевірки.");
+    out.verifications = {};
+    for (const towerId of towerIds)
+      for (const block of MsfTower.blocksFor(seeds, out, towerId))
+        for (const route of MsfTower.routesFor(seeds, out, towerId, block.id))
+          for (const floor of route.floors) {
+            const k = verificationKey(floor, route.id, towerId, block.id);
+            if (markers[k] === true) out.verifications[k] = true;
+          }
     return out;
   }
   function migrateOld(raw) {
@@ -600,6 +647,10 @@
           merged.routes.push(r);
           added++;
         }
+      merged.verifications = {
+        ...(incoming.verifications || {}),
+        ...(merged.verifications || {}),
+      };
       local = cleanLocal(merged);
       save();
       render();
@@ -613,6 +664,26 @@
     }
   }
   function bind() {
+    $("floor-content").addEventListener("change", (e) => {
+      const id = e.target.dataset?.verifiedFloor;
+      if (!id) return;
+      const floor = currentRoute().floors.find((f) => f.id === id);
+      if (!floor) return;
+      const k = verificationKey(floor);
+      local.verifications ||= {};
+      if (e.target.checked) local.verifications[k] = true;
+      else delete local.verifications[k];
+      save();
+      e.target
+        .closest(".personal-check")
+        ?.classList.toggle("is-checked", e.target.checked);
+    });
+    $("import-button").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        $("import").click();
+      }
+    });
     document.addEventListener("click", (e) => {
       const b = e.target.closest("[data-close]");
       if (b) $(b.dataset.close).close();
@@ -793,6 +864,8 @@
           currentBlock(),
           new Set(heroes.map((h) => h.id)),
         );
+        if (verificationKey(route.floors[i]) !== verificationKey(updated))
+          delete local.verifications?.[verificationKey(route.floors[i])];
         route.floors[i] = updated;
         delete route.needsReview;
         route.updatedAt = new Date().toISOString();
@@ -935,9 +1008,8 @@
         } else if (v2) {
           local = cleanLocal(MsfTower.migrateV2(JSON.parse(v2), seeds));
           save();
-          notify(
-            "Збережені варіанти перенесено в блоки. Початкові дані залишено для відновлення.",
-          );
+          $("storage-message").textContent +=
+            " Збережені варіанти перенесено; початкові дані залишено для відновлення.";
         } else if (old) {
           local = migrateOld(JSON.parse(old));
           save();
@@ -984,6 +1056,9 @@
           .join("");
       for (const id of [
         "tower-select",
+        "block-select",
+        "new-block",
+        "export-route",
         "new-tower",
         "clone-route",
         "export",

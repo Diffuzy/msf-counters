@@ -110,7 +110,7 @@ const submit = { preventDefault() {} };
     [1, 2, 3, 4, 5],
   );
   const a = await app();
-  assert.match(a.get("floor-content").innerHTML, /Варіант 1/);
+  assert.match(a.get("route-list").innerHTML, /Варіант 1/);
   assert.match(a.get("floor-content").innerHTML, /Crossbones/);
   assert.equal(a.get("add-floor").hidden, true);
   a.get("floor-list").handlers.click(click({ floor: "floor-3" }));
@@ -179,7 +179,7 @@ const submit = { preventDefault() {} };
   assert.equal(local.routes[0].floors[1].packName, "Свій пак");
   const routeId = local.routes[0].id;
   const b = await app("#stark-tower-omega/" + routeId + "/floor-2");
-  assert.match(b.get("floor-content").innerHTML, /Свій пак/);
+  assert.match(b.get("floor-content").innerHTML, /Hybrid/);
   const before = storage.get("msf-tower-planner-v3"),
     invalid = structuredClone(local);
   invalid.routes[0].floors[0].heroes = ["unknown", null, null, null, null];
@@ -224,7 +224,7 @@ const submit = { preventDefault() {} };
   b.get("new-difficulty").value = "Hard";
   b.get("new-floors").value = "2";
   b.get("new-tower-form").handlers.submit(submit);
-  assert.match(b.get("floor-content").innerHTML, /Інша вежа/);
+  assert.match(b.get("tower-select").innerHTML, /Інша вежа/);
   b.get("block-size").value = "6";
   b.get("block-form").handlers.submit(submit);
   assert.match(b.get("block-select").innerHTML, /3–8/);
@@ -264,14 +264,12 @@ const submit = { preventDefault() {} };
   assert.equal(shared.data.customBlocks.length, 1);
   storage.clear();
   const receiver = await app();
-  await receiver
-    .get("import")
-    .handlers.change({
-      target: {
-        files: [{ size: 100, text: async () => JSON.stringify(shared) }],
-        value: "x",
-      },
-    });
+  await receiver.get("import").handlers.change({
+    target: {
+      files: [{ size: 100, text: async () => JSON.stringify(shared) }],
+      value: "x",
+    },
+  });
   assert.equal(
     JSON.parse(storage.get("msf-tower-planner-v3")).routes.length,
     1,
@@ -282,16 +280,14 @@ const submit = { preventDefault() {} };
   invalidDuplicate.data.routes[0].floors[1].heroes[0] =
     invalidDuplicate.data.routes[0].floors[0].heroes[0];
   const beforeDuplicate = storage.get("msf-tower-planner-v3");
-  await receiver
-    .get("import")
-    .handlers.change({
-      target: {
-        files: [
-          { size: 100, text: async () => JSON.stringify(invalidDuplicate) },
-        ],
-        value: "x",
-      },
-    });
+  await receiver.get("import").handlers.change({
+    target: {
+      files: [
+        { size: 100, text: async () => JSON.stringify(invalidDuplicate) },
+      ],
+      value: "x",
+    },
+  });
   assert.equal(storage.get("msf-tower-planner-v3"), beforeDuplicate);
   // v2 is migrated on first load, with the old record retained verbatim.
   storage.clear();
@@ -314,6 +310,100 @@ const submit = { preventDefault() {} };
     "block-1",
   );
   assert.equal(storage.get("msf-tower-planner-v2"), JSON.stringify(v2));
+  // Personal checks apply even to read-only published packs, never changing public data.
+  storage.clear();
+  const personal = await app();
+  const snapshot = JSON.stringify(seed);
+  const mark = (target, id, checked) =>
+    target
+      .get("floor-content")
+      .handlers.change({
+        target: {
+          dataset: { verifiedFloor: id },
+          checked,
+          closest: () => ({ classList: { toggle() {} } }),
+        },
+      });
+  mark(personal, "floor-1", true);
+  const markerData = JSON.parse(storage.get("msf-tower-planner-v3"));
+  assert.equal(Object.keys(markerData.verifications).length, 1);
+  assert.equal(JSON.stringify(seed), snapshot);
+  const restored = await app();
+  assert.match(
+    restored.get("floor-content").innerHTML,
+    /data-verified-floor="floor-1"[^>]*checked/,
+  );
+  assert(!restored.get("floor-content").innerHTML.includes("Не перевірено"));
+  assert(!restored.get("floor-content").innerHTML.includes("Пак для кімнати"));
+  assert.match(restored.get("floor-content").innerHTML, /<h3>Hybrid<\/h3>/);
+  restored
+    .get("route-list")
+    .handlers.change({
+      target: { name: "route", value: "stark-omega-route-2" },
+    });
+  assert(
+    !/data-verified-floor="floor-1"[^>]*checked/.test(
+      restored.get("floor-content").innerHTML,
+    ),
+  );
+  restored
+    .get("route-list")
+    .handlers.change({
+      target: { name: "route", value: "stark-omega-route-1" },
+    });
+  assert.match(
+    restored.get("floor-content").innerHTML,
+    /data-verified-floor="floor-1"[^>]*checked/,
+  );
+  restored.get("export").handlers.click();
+  const privateBackup = JSON.parse(await restored.exported().text());
+  assert.equal(Object.keys(privateBackup.data.verifications).length, 1);
+  restored.get("export-route").handlers.click();
+  const publicShare = JSON.parse(await restored.exported().text());
+  assert.equal(Object.keys(publicShare.data.verifications).length, 0);
+  mark(restored, "floor-1", false);
+  assert.equal(
+    Object.keys(JSON.parse(storage.get("msf-tower-planner-v3")).verifications)
+      .length,
+    0,
+  );
+  // Changing the power of a personal copy removes its prior verification.
+  restored.get("clone-route").handlers.click();
+  restored.get("route-name").value = "Перевірка сили";
+  restored.get("route-form").handlers.submit(submit);
+  mark(restored, "floor-1", true);
+  restored
+    .get("floor-content")
+    .handlers.click(click({ action: "edit-pack", packFloor: "floor-1" }));
+  restored.get("pack-power").value = "123";
+  restored.get("pack-result").value = "untested";
+  restored.get("pack-notes").value = "";
+  restored.get("editor-form").handlers.submit(submit);
+  assert(
+    !/data-verified-floor="floor-1"[^>]*checked/.test(
+      restored.get("floor-content").innerHTML,
+    ),
+  );
+  assert.equal(
+    Object.keys(JSON.parse(storage.get("msf-tower-planner-v3")).verifications)
+      .length,
+    0,
+  );
+  // Backups restore personal marks; sharing a variant does not transfer them.
+  storage.clear();
+  const back = await app();
+  await back
+    .get("import")
+    .handlers.change({
+      target: {
+        files: [{ size: 100, text: async () => JSON.stringify(privateBackup) }],
+        value: "x",
+      },
+    });
+  assert.match(
+    back.get("floor-content").innerHTML,
+    /data-verified-floor="floor-1"[^>]*checked/,
+  );
   // Old v1 variants are preserved as full route copies; old storage is retained.
   storage.clear();
   const old = {

@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <title>MSF · Вежі</title>
-    <link rel="stylesheet" href="towers.css?v=3" />
+    <link rel="stylesheet" href="towers.css?v=3.1" />
   </head>
   <body>
     <header class="top">
       <a class="brand" href="../"
-        ><span class="mark">W</span
-        ><span><b>WAR ROOM</b><small>MSF · Планувальник</small></span></a
+        ><span class="mark" aria-hidden="true">▤</span
+        ><span><b>TOWER</b><small>MSF · Планувальник</small></span></a
       >
       <nav id="mode-nav" aria-label="Режими">
         <a href="../">Війна</a><a href="./" aria-current="page">Вежі</a>
@@ -19,67 +19,69 @@
     </header>
     <main class="shell">
       <section class="intro">
-        <div>
-          <p class="eyebrow">ПЛАН ПРОХОДЖЕННЯ</p>
-          <h1>Вежі</h1>
-          <p class="muted">
-            Обери блок між скиданнями, потім один із його варіантів.
-          </p>
-        </div>
-        <div class="tools">
-          <button id="export" disabled>Резервна копія</button
-          ><label class="button" for="import">Імпорт</label
-          ><input
-            type="file"
-            id="import"
-            accept="application/json,.json"
-            disabled
-            hidden
-          />
-        </div>
+        <p class="eyebrow">ПЛАН ПРОХОДЖЕННЯ</p>
+        <h1 class="sr">Вежі</h1>
       </section>
-      <div id="storage-message" class="storage-note">
-        Твої варіанти зберігаються лише в цьому браузері. Експорт — резервна
-        копія та перенесення на інший пристрій. Для публікації обраного варіанта
-        передай файл власнику сайту.
-      </div>
+      <details class="settings" id="settings">
+        <summary>Налаштування</summary>
+        <div class="settings-body">
+          <div class="settings-actions">
+            <button id="clone-route" disabled>Створити свій варіант</button>
+            <button id="new-tower" disabled>Нова вежа</button>
+            <button id="new-block" disabled>Додати наступний блок</button>
+            <button id="export" disabled>Резервна копія</button>
+            <label
+              class="button"
+              for="import"
+              tabindex="0"
+              role="button"
+              id="import-button"
+              >Імпорт</label
+            >
+            <input
+              type="file"
+              id="import"
+              accept="application/json,.json"
+              disabled
+              hidden
+            />
+            <button id="export-route" disabled>
+              Експорт обраного варіанта
+            </button>
+          </div>
+          <div id="route-actions" class="route-actions"></div>
+          <p id="route-rule" class="route-rule"></p>
+          <div id="storage-message" class="storage-note">
+            Власні варіанти й галочки перевірки зберігаються лише в цьому
+            браузері. Резервна копія переносить їх на інший пристрій. Експорт
+            обраного варіанта містить тільки його паки, без твоїх галочок.
+            Опубліковані склади та силу паків оновлює власник сайту.
+          </div>
+        </div>
+      </details>
       <div id="notice" role="status" class="notice" hidden></div>
-      <div class="towerbar">
+      <div class="context-selectors">
         <label
           >Вежа<select id="tower-select" aria-label="Обрати вежу" disabled>
             <option>Завантаження…</option>
           </select></label
-        ><button id="new-tower" disabled>Нова вежа</button>
-      </div>
-      <div class="blockbar">
+        >
         <label
-          >Блок між скиданнями<select
+          >Блок<select
             id="block-select"
             aria-label="Обрати блок"
-          ></select></label
-        ><button id="new-block">Додати наступний блок</button>
+            disabled
+          ></select
+        ></label>
       </div>
       <section class="route-section" aria-labelledby="route-title">
-        <div class="variants-heading">
-          <h2 id="route-title">Варіант блоку</h2>
-          <button id="clone-route" class="primary" disabled>
-            Створити свій варіант
-          </button>
-        </div>
-        <p id="route-rule" class="route-rule">
-          Варіант діє лише в межах обраного блоку. Склади різних варіантів не
-          поєднуються.
-        </p>
+        <h2 id="route-title" class="sr">Варіант блоку</h2>
         <div
           id="route-list"
           class="route-list"
           role="radiogroup"
           aria-label="Варіанти блоку"
         ></div>
-        <button id="export-route" class="small">
-          Експорт обраного варіанта
-        </button>
-        <div id="route-actions" class="route-actions"></div>
       </section>
       <div class="layout">
         <aside class="floor-panel">
@@ -282,6 +284,6 @@
     <script src="../shared/navigation.js?v=3" defer></script>
     <script src="../shared/json-repository.js?v=3" defer></script>
     <script src="../shared/tower-domain.js?v=3" defer></script>
-    <script src="towers.js?v=3" defer></script>
+    <script src="towers.js?v=3.1" defer></script>
   </body>
 </html>
